@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KKN Navina Dhara</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              hijautua: "#003060",
+              krem: "#f3e9d2",
+              birulogo: "#3b82f6",
+              emas: "#f3e9d2",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-[#efeae4]">
+    <!-- Navbar -->
+    <nav class="sticky top-0 bg-hijautua text-krem shadow-lg z-50">
+      <div class="container mx-auto px-4">
+        <div class="flex justify-between items-center h-16">
+          <div class="flex items-center space-x-3">
+            <img
+              src="assets/logo.jpg"
+              alt="Logo KKN Distaradeva"
+              class="h-10 w-10 rounded-full border-2 border-emas bg-krem"
+            />
+            <a href="index.html" class="text-xl font-bold text-krem"
+              >KKN Navina Dhara</a
+            >
+          </div>
+          <div class="hidden md:flex space-x-8">
+            <a href="index.html" class="hover:text-emas transition duration-300"
+              >Beranda</a
+            >
+            <a
+              href="tentang.html"
+              class="hover:text-emas transition duration-300"
+              >Tentang Kami</a
+            >
+            <a
+              href="program.html"
+              class="hover:text-emas transition duration-300"
+              >Program Kerja</a
+            >
+            <a
+              href="dokumentasi.html"
+              class="hover:text-emas transition duration-300"
+              >Dokumentasi</a
+            >
+            <a href="tim.html" class="hover:text-emas transition duration-300"
+              >Tim</a
+            >
+            <a
+              href="kontak.html"
+              class="hover:text-emas transition duration-300"
+              >Kontak</a
+            >
+          </div>
+          <div class="md:hidden">
+            <button
+              id="mobile-menu-button"
+              class="text-krem hover:text-emas focus:outline-none"
+            >
+              <svg
+                class="h-6 w-6 text-[#f3e9d2]"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div
+          id="mobile-menu"
+          class="md:hidden hidden flex-col space-y-2 mt-2 bg-hijautua rounded-lg shadow-lg p-4 z-50"
+        >
+          <a
+            href="index.html"
+            class="block hover:text-emas transition duration-300"
+            >Beranda</a
+          >
+          <a
+            href="tentang.html"
+            class="block hover:text-emas transition duration-300"
+            >Tentang Kami</a
+          >
+          <a
+            href="program.html"
+            class="block hover:text-emas transition duration-300"
+            >Program Kerja</a
+          >
+          <a
+            href="dokumentasi.html"
+            class="block hover:text-emas transition duration-300"
+            >Dokumentasi</a
+          >
+          <a
+            href="tim.html"
+            class="block hover:text-emas transition duration-300"
+            >Tim</a
+          >
+          <a
+            href="kontak.html"
+            class="block hover:text-emas transition duration-300"
+            >Kontak</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="bg-hijautua text-krem py-20">
+      <div class="container mx-auto px-4 text-center">
+        <h1 class="text-4xl md:text-6xl font-bold mb-4 text-[#f3e9d2]">KKN Navina Dhara</h1>
+        <p class="text-xl mb-8 text-[#f3e9d2]">Kelompok 10 Universitas Al Ghifari</p>
+        <a
+          href="program.html"
+          class="bg-emas text-hijautua px-8 py-3 rounded-full font-bold hover:bg-krem hover:text-hijautua transition duration-300 inline-block"
+        >
+          Lihat Program Kami
+        </a>
+      </div>
+    </div>
+
+    <!-- Anggota NavinaDhara -->
+    <div class="container mx-auto px-4 py-16">
+      <h2 class="text-3xl font-bold text-center mb-12 text-[#003060]">Anggota Navina Dhara</h2>
+      <div class="overflow-x-auto">
+        <div class="flex space-x-6 pb-4" style="min-width: max-content;">
+          <!-- Anggota 1 -->
+          <div class="bg-[#e6d7c3] p-6 rounded-lg shadow-lg text-center min-w-[250px] cursor-pointer">
+            <div class="w-24 h-24 bg-[#efeae4] rounded-full mx-auto mb-4 flex items-center justify-center overflow-hidden">
+              <img src="foto/1.png" alt="Wildan Wandira" class="w-full h-full object-cover object-top rounded-full" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-[#003060] flex items-center justify-center\'><span class=\'text-3xl text-white\'>👨‍🎓</span></div>'">
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-[#003060]">Ilham Sonjaya</h3>
+            <p class="text-sm text-[#003060]">Prodi Farmasi</p>
+          </div>
+
+          <!-- Anggota 2 -->
+          <div class="bg-[#e6d7c3] p-6 rounded-lg shadow-lg text-center min-w-[250px] cursor-pointer">
+            <div class="w-24 h-24 bg-[#efeae4] rounded-full mx-auto mb-4 flex items-center justify-center overflow-hidden">
+              <img src="foto/2.png" alt="Nisrina Adelya" class="w-full h-full object-cover object-top rounded-full" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-[#003060] flex items-center justify-center\'><span class=\'text-3xl text-white\'>👩‍🎓</span></div>'">
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-[#003060]">Aeni Marini</h3>
+            <p class="text-sm text-[#003060]">Prodi Farmasi</p>
+          </div>
+
+          <!-- Anggota 3 -->
+          <div class="bg-[#e6d7c3] p-6 rounded-lg shadow-lg text-center min-w-[250px] cursor-pointer">
+            <div class="w-24 h-24 bg-[#efeae4] rounded-full mx-auto mb-4 flex items-center justify-center overflow-hidden">
+              <img src="foto/19.png" alt="Dlva Ariyanti Saputri" class="w-full h-full object-cover object-top rounded-full" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-[#003060] flex items-center justify-center\'><span class=\'text-3xl text-white\'>👩‍🎓</span></div>'">
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-[#003060]">Epa Fanzayah</h3>
+            <p class="text-sm text-[#003060]">Prodi Hubungan Internasional</p>
+          </div>
+
+          <!-- Anggota 4 -->
+          <div class="bg-[#e6d7c3] p-6 rounded-lg shadow-lg text-center min-w-[250px] cursor-pointer">
+            <div class="w-24 h-24 bg-[#efeae4] rounded-full mx-auto mb-4 flex items-center justify-center overflow-hidden">
+              <img src="foto/6.png" alt="Nada Shelyka Nindyani" class="w-full h-full object-cover object-top rounded-full" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-[#003060] flex items-center justify-center\'><span class=\'text-3xl text-white\'>👩‍🎓</span></div>'">
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-[#003060]">Fadillah Putri Sudrajat</h3>
+            <p class="text-sm text-[#003060]">Prodi Hubungan Internasional</p>
+          </div>
+
+          <!-- Anggota 5 -->
+          <div class="bg-[#e6d7c3] p-6 rounded-lg shadow-lg text-center min-w-[250px] cursor-pointer">
+            <div class="w-24 h-24 bg-[#efeae4] rounded-full mx-auto mb-4 flex items-center justify-center overflow-hidden">
+              <img src="foto/5.png" alt="Ilmal Yakin N" class="w-full h-full object-cover object-top rounded-full" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-[#003060] flex items-center justify-center\'><span class=\'text-3xl text-white\'>👨‍🎓</span></div>'">
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-[#003060]">Rina Rosalina</h3>
+            <p class="text-sm text-[#003060]">Prodi Farmasi</p>
+          </div>
+
+            <!-- Anggota 6 -->
+          <div class="bg-[#e6d7c3] p-6 rounded-lg shadow-lg text-center min-w-[250px] cursor-pointer">
+            <div class="w-24 h-24 bg-[#efeae4] rounded-full mx-auto mb-4 flex items-center justify-center overflow-hidden">
+              <img src="foto/7.png" alt="Ilmal Yakin N" class="w-full h-full object-cover object-top rounded-full" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-[#003060] flex items-center justify-center\'><span class=\'text-3xl text-white\'>👨‍🎓</span></div>'">
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-[#003060]">Sahrul Ramadhan</h3>
+            <p class="text-sm text-[#003060]">Prodi Farmasi</p>
+          </div>
+
+            <!-- Anggota 7 -->
+          <div class="bg-[#e6d7c3] p-6 rounded-lg shadow-lg text-center min-w-[250px] cursor-pointer">
+            <div class="w-24 h-24 bg-[#efeae4] rounded-full mx-auto mb-4 flex items-center justify-center overflow-hidden">
+              <img src="foto/4.png" alt="Ilmal Yakin N" class="w-full h-full object-cover object-top rounded-full" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-[#003060] flex items-center justify-center\'><span class=\'text-3xl text-white\'>👨‍🎓</span></div>'">
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-[#003060]">N.Ghina Nur Alinda</h3>
+            <p class="text-sm text-[#003060]">Prodi Farmasi</p>
+          </div>
+
+            <!-- Anggota 8 -->
+          <div class="bg-[#e6d7c3] p-6 rounded-lg shadow-lg text-center min-w-[250px] cursor-pointer">
+            <div class="w-24 h-24 bg-[#efeae4] rounded-full mx-auto mb-4 flex items-center justify-center overflow-hidden">
+              <img src="foto/3.png" alt="Ilmal Yakin N" class="w-full h-full object-cover object-top rounded-full" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-[#003060] flex items-center justify-center\'><span class=\'text-3xl text-white\'>👨‍🎓</span></div>'">
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-[#003060]">Anita Febriyanti</h3>
+            <p class="text-sm text-[#003060]">Prodi Farmasi</p>
+          </div>
+
+            <!-- Anggota 9 -->
+          <div class="bg-[#e6d7c3] p-6 rounded-lg shadow-lg text-center min-w-[250px] cursor-pointer">
+            <div class="w-24 h-24 bg-[#efeae4] rounded-full mx-auto mb-4 flex items-center justify-center overflow-hidden">
+              <img src="foto/20.png" alt="Ilmal Yakin N" class="w-full h-full object-cover object-top rounded-full" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-[#003060] flex items-center justify-center\'><span class=\'text-3xl text-white\'>👨‍🎓</span></div>'">
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-[#003060]">Cep Agni</h3>
+            <p class="text-sm text-[#003060]">Prodi Hubungan Internasional</p>
+          </div>
+
+            <!-- Anggota 10 -->
+          <div class="bg-[#e6d7c3] p-6 rounded-lg shadow-lg text-center min-w-[250px] cursor-pointer">
+            <div class="w-24 h-24 bg-[#efeae4] rounded-full mx-auto mb-4 flex items-center justify-center overflow-hidden">
+              <img src="foto/8.png" alt="Ilmal Yakin N" class="w-full h-full object-cover object-top rounded-full" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-[#003060] flex items-center justify-center\'><span class=\'text-3xl text-white\'>👨‍🎓</span></div>'">
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-[#003060]">Tia Sri Mulyani</h3>
+            <p class="text-sm text-[#003060]">Prodi Administrasi Negara</p>
+          </div>
+
+            <!-- Anggota 11 -->
+          <div class="bg-[#e6d7c3] p-6 rounded-lg shadow-lg text-center min-w-[250px] cursor-pointer">
+            <div class="w-24 h-24 bg-[#efeae4] rounded-full mx-auto mb-4 flex items-center justify-center overflow-hidden">
+              <img src="foto/11.png" alt="Ilmal Yakin N" class="w-full h-full object-cover object-top rounded-full" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-[#003060] flex items-center justify-center\'><span class=\'text-3xl text-white\'>👨‍🎓</span></div>'">
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-[#003060]">RD Diana Dinar</h3>
+            <p class="text-sm text-[#003060]">Prodi Administrasi Negara</p>
+          </div>
+            <!-- Anggota 12 -->
+          <div class="bg-[#e6d7c3] p-6 rounded-lg shadow-lg text-center min-w-[250px] cursor-pointer">
+            <div class="w-24 h-24 bg-[#efeae4] rounded-full mx-auto mb-4 flex items-center justify-center overflow-hidden">
+              <img src="foto/10.png" alt="Ilmal Yakin N" class="w-full h-full object-cover object-top rounded-full" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-[#003060] flex items-center justify-center\'><span class=\'text-3xl text-white\'>👨‍🎓</span></div>'">
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-[#003060]">Dimas Alifianto</h3>
+            <p class="text-sm text-[#003060]">Prodi Farmasi</p>
+          </div>
+
+            <!-- Anggota 13 -->
+          <div class="bg-[#e6d7c3] p-6 rounded-lg shadow-lg text-center min-w-[250px] cursor-pointer">
+            <div class="w-24 h-24 bg-[#efeae4] rounded-full mx-auto mb-4 flex items-center justify-center overflow-hidden">
+              <img src="foto/9.png" alt="Ilmal Yakin N" class="w-full h-full object-cover object-top rounded-full" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-[#003060] flex items-center justify-center\'><span class=\'text-3xl text-white\'>👨‍🎓</span></div>'">
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-[#003060]">Syifahul Qolbu anita</h3>
+            <p class="text-sm text-[#003060]">Prodi Farmasi</p>
+          </div>
+            <!-- Anggota 14 -->
+          <div class="bg-[#e6d7c3] p-6 rounded-lg shadow-lg text-center min-w-[250px] cursor-pointer">
+            <div class="w-24 h-24 bg-[#efeae4] rounded-full mx-auto mb-4 flex items-center justify-center overflow-hidden">
+              <img src="foto/12.png" alt="Ilmal Yakin N" class="w-full h-full object-cover object-top rounded-full" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-[#003060] flex items-center justify-center\'><span class=\'text-3xl text-white\'>👨‍🎓</span></div>'">
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-[#003060]">Rizki Maulana</h3>
+            <p class="text-sm text-[#003060]">Prodi Farmasi</p>
+          </div>
+
+            <!-- Anggota 15 -->
+          <div class="bg-[#e6d7c3] p-6 rounded-lg shadow-lg text-center min-w-[250px] cursor-pointer">
+            <div class="w-24 h-24 bg-[#efeae4] rounded-full mx-auto mb-4 flex items-center justify-center overflow-hidden">
+              <img src="foto/14.png" alt="Ilmal Yakin N" class="w-full h-full object-cover object-top rounded-full" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-[#003060] flex items-center justify-center\'><span class=\'text-3xl text-white\'>👨‍🎓</span></div>'">
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-[#003060]">Nopa Subagja</h3>
+            <p class="text-sm text-[#003060]">Prodi Teknik Informatika</p>
+          </div>
+
+            <!-- Anggota 16 -->
+          <div class="bg-[#e6d7c3] p-6 rounded-lg shadow-lg text-center min-w-[250px] cursor-pointer">
+            <div class="w-24 h-24 bg-[#efeae4] rounded-full mx-auto mb-4 flex items-center justify-center overflow-hidden">
+              <img src="foto/13.png" alt="Ilmal Yakin N" class="w-full h-full object-cover object-top rounded-full" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-[#003060] flex items-center justify-center\'><span class=\'text-3xl text-white\'>👨‍🎓</span></div>'">
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-[#003060]">Nur kesha Sophiawati</h3>
+            <p class="text-sm text-[#003060]">Prodi Sistem Informasi</p>
+          </div>
+            <!-- Anggota 17 -->
+          <div class="bg-[#e6d7c3] p-6 rounded-lg shadow-lg text-center min-w-[250px] cursor-pointer">
+            <div class="w-24 h-24 bg-[#efeae4] rounded-full mx-auto mb-4 flex items-center justify-center overflow-hidden">
+              <img src="foto/21.png" alt="Ilmal Yakin N" class="w-full h-full object-cover object-top rounded-full" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-[#003060] flex items-center justify-center\'><span class=\'text-3xl text-white\'>👨‍🎓</span></div>'">
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-[#003060]">Shofa Asri Rahayu</h3>
+            <p class="text-sm text-[#003060]">Prodi Farmasi</p>
+          </div>
+            <!-- Anggota 18 -->
+          <div class="bg-[#e6d7c3] p-6 rounded-lg shadow-lg text-center min-w-[250px] cursor-pointer">
+            <div class="w-24 h-24 bg-[#efeae4] rounded-full mx-auto mb-4 flex items-center justify-center overflow-hidden">
+              <img src="foto/15.png" alt="Ilmal Yakin N" class="w-full h-full object-cover object-top rounded-full" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-[#003060] flex items-center justify-center\'><span class=\'text-3xl text-white\'>👨‍🎓</span></div>'">
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-[#003060]">Alvi Livza Fauziah</h3>
+            <p class="text-sm text-[#003060]">Prodi Administrasi Negara</p>
+          </div>
+            <!-- Anggota 19 -->
+          <div class="bg-[#e6d7c3] p-6 rounded-lg shadow-lg text-center min-w-[250px] cursor-pointer">
+            <div class="w-24 h-24 bg-[#efeae4] rounded-full mx-auto mb-4 flex items-center justify-center overflow-hidden">
+              <img src="foto/16.png" alt="Ilmal Yakin N" class="w-full h-full object-cover object-top rounded-full" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-[#003060] flex items-center justify-center\'><span class=\'text-3xl text-white\'>👨‍🎓</span></div>'">
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-[#003060]">Raghi Talla Fadiya</h3>
+            <p class="text-sm text-[#003060]">Prodi Farmasi</p>
+          </div>  <!-- Anggota 20 -->
+          <div class="bg-[#e6d7c3] p-6 rounded-lg shadow-lg text-center min-w-[250px] cursor-pointer">
+            <div class="w-24 h-24 bg-[#efeae4] rounded-full mx-auto mb-4 flex items-center justify-center overflow-hidden">
+              <img src="foto/17.png" alt="Ilmal Yakin N" class="w-full h-full object-cover object-top rounded-full" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-[#003060] flex items-center justify-center\'><span class=\'text-3xl text-white\'>👨‍🎓</span></div>'">
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-[#003060]">M.Yasin Abdillah</h3>
+            <p class="text-sm text-[#003060]">Prodi Manajemen</p>
+          </div>
+            <!-- Anggota 21-->
+          <div class="bg-[#e6d7c3] p-6 rounded-lg shadow-lg text-center min-w-[250px] cursor-pointer">
+            <div class="w-24 h-24 bg-[#efeae4] rounded-full mx-auto mb-4 flex items-center justify-center overflow-hidden">
+              <img src="foto/18.png" alt="Ilmal Yakin N" class="w-full h-full object-cover object-top rounded-full" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-[#003060] flex items-center justify-center\'><span class=\'text-3xl text-white\'>👨‍🎓</span></div>'">
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-[#003060]">Purwitasari</h3>
+            <p class="text-sm text-[#003060]">Prodi Farmasi</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Program Highlights -->
+    <div class="container mx-auto px-4 py-16">
+      <h2 class="text-3xl font-bold text-center mb-12 text-[#003060]">Program Unggulan</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Program 1 -->
+        <div class="bg-[#e6d7c3] p-6 rounded-lg shadow-lg">
+          <div class="text-[#003060] text-4xl mb-4">📸</div>
+          <h3 class="text-xl font-bold mb-2 text-[#003060]"> Foto Produk UMKM</h3>
+          <p class="text-[#003060]">
+            Foto Produk UMKM desa Ciburial
+          </p>
+        </div>
+        <!-- Program 2 -->
+        <div class="bg-[#e6d7c3] p-6 rounded-lg shadow-lg">
+          <div class="text-[#003060] text-4xl mb-4">📚</div>
+          <h3 class="text-xl font-bold mb-2 text-[#003060]">pendidikan</h3>
+          <p class="text-[#003060]">
+          Sosialisasi dan Edukasi di SDN Pakar 2 
+          </p>
+        </div>
+        <!-- Program 3 -->
+        <div class="bg-[#e6d7c3] p-6 rounded-lg shadow-lg">
+          <div class="text-[#003060] text-4xl mb-4">🤸</div>
+          <h3 class="text-xl font-bold mb-2 text-[#003060]">Senam</h3>
+          <p class="text-[#003060]">
+          Kegiatan Senam Sehat dan Pasar Rakyat Bersama Pharos & Cocorico
+          </p>
+        </div>
+         <!-- Program 2 -->
+        <div class="bg-[#e6d7c3] p-6 rounded-lg shadow-lg">
+          <div class="text-[#003060] text-4xl mb-4">🕌</div>
+          <h3 class="text-xl font-bold mb-2 text-[#003060]">Muharraman </h3>
+          <p class="text-[#003060]">
+          Memperingati 1 Muharram 1447 H.
+          </p>
+        </div>
+      </div>
+    </div>
+
+   <!-- Footer -->
+<footer class="bg-hijautua text-krem py-8">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <h4 class="text-xl font-bold mb-4 text-[#f3e9d2]">KKN Navina Dhara</h4>
+        <p class="text-[#f3e9d2]">
+          Selamat datang di situs resmi Tim KKN Kelompok 10 "Navina Dhara" Universitas Al Ghifari 2025. Kami adalah sekelompok mahasiswa yang membawa semangat kebaruan untuk mengabdi, berkolaborasi dengan masyarakat, dan menciptakan perubahan positif
+        </p>
+      </div>
+      <div>
+        <h4 class="text-xl font-bold mb-4 text-[#f3e9d2]">Kontak</h4>
+        <p class="text-[#f3e9d2]">Email: navinadhara@gmail.com</p>
+      </div>
+      <div>
+        <h4 class="text-xl font-bold mb-4 text-[#f3e9d2]">Media Sosial</h4>
+        <div class="flex flex-col space-y-2">
+          <a href="https://www.instagram.com/kkn__navinadhara/" target="_blank" class="text-[#f3e9d2] hover:text-emas">Instagram</a>
+          <a href="https://www.tiktok.com/@navina.dhara?_t=ZS-8wENJvW06Fd&_r=1&fbclid=PAZXh0bgNhZW0CMTEAAac5Zr-oNurOyPnrWSiN9Z8AQ7oC2-sPn52cZkxLcoaxY4HA1UfPVD2RqwbgnA_aem_lcXf0ASi2AVKPCIiDkph-w" target="_blank" class="text-[#f3e9d2] hover:text-emas">TikTok</a>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-emas mt-8 pt-8 text-center">
+      <p class="text-[#f3e9d2]">
+        &copy; 2025 KKN Navina Dhara. All rights reserved.
+      </p>
+    </div>
+  </div>
+</footer>
+   
+
+</script>
+<script>
+  const btn = document.getElementById("mobile-menu-button");
+  const menu = document.getElementById("mobile-menu");
+  if (btn && menu) {
+    btn.addEventListener("click", () => {
+      menu.classList.toggle("hidden");
+    });
+  }
+</script>
+</body>
+</html>

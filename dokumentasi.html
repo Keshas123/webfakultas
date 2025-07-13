@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dokumentasi - KKN Navina Dhara</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              hijautua: "#003060",
+              krem: "#f3e9d2",
+              birulogo: "#2a5c6a",
+              emas: "#bfa14a",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-[#efeae4]">
+    <!-- Navbar -->
+    <nav class="sticky top-0 bg-hijautua text-krem shadow-lg z-50">
+      <div class="container mx-auto px-4">
+        <div class="flex justify-between items-center h-16">
+          <div class="flex items-center space-x-3">
+            <img
+              src="assets/logo.jpg"
+              alt="Logo KKN Distaradeva"
+              class="h-10 w-10 rounded-full border-2 border-emas bg-krem"
+            />
+            <a href="index.html" class="text-xl font-bold text-krem"
+              >KKN Navina Dhara</a
+            >
+          </div>
+          <div class="hidden md:flex space-x-8">
+            <a href="index.html" class="hover:text-emas transition duration-300"
+              >Beranda</a
+            >
+            <a
+              href="tentang.html"
+              class="hover:text-emas transition duration-300"
+              >Tentang Kami</a
+            >
+            <a
+              href="program.html"
+              class="hover:text-emas transition duration-300"
+              >Program Kerja</a
+            >
+            <a
+              href="dokumentasi.html"
+              class="hover:text-emas transition duration-300"
+              >Dokumentasi</a
+            >
+            <a href="tim.html" class="hover:text-emas transition duration-300"
+              >Tim</a
+            >
+            <a
+              href="kontak.html"
+              class="hover:text-emas transition duration-300"
+              >Kontak</a
+            >
+          </div>
+          <div class="md:hidden">
+            <button
+              id="mobile-menu-button"
+              class="text-krem hover:text-emas focus:outline-none"
+            >
+              <svg
+                class="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div
+          id="mobile-menu"
+          class="md:hidden hidden flex-col space-y-2 mt-2 bg-hijautua rounded-lg shadow-lg p-4"
+        >
+          <a
+            href="index.html"
+            class="block hover:text-emas transition duration-300"
+            >Beranda</a
+          >
+          <a
+            href="tentang.html"
+            class="block hover:text-emas transition duration-300"
+            >Tentang Kami</a
+          >
+          <a
+            href="program.html"
+            class="block hover:text-emas transition duration-300"
+            >Program Kerja</a
+          >
+          <a
+            href="dokumentasi.html"
+            class="block hover:text-emas transition duration-300"
+            >Dokumentasi</a
+          >
+          <a
+            href="tim.html"
+            class="block hover:text-emas transition duration-300"
+            >Tim</a
+          >
+          <a
+            href="kontak.html"
+            class="block hover:text-emas transition duration-300"
+            >Kontak</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- Header Section -->
+    <div class="bg-hijautua text-krem py-16">
+      <div class="container mx-auto px-4 text-center">
+        <h1 class="text-4xl font-bold mb-8">Dokumentasi</h1>
+        <div class="bg-[#e6d7c3] rounded-lg shadow-lg p-8">
+          <h2 class="text-2xl font-bold mb-4 text-hijautua">
+            Dokumentasi KKN Navina Dhara
+          </h2>
+          <p class="text-gray-600 mb-6">
+            Dokumentasi kegiatan KKN Navina Dhara Universitas Al Ghifari dalam
+            melaksanakan program pengabdian masyarakat di Desa Ciburial, Kec.
+            Cimenyan, Kabupaten Bandung.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gallery Section -->
+    <div class="container mx-auto px-4 py-16">
+      <!-- Filter Buttons -->
+      <div class="flex space-x-6 overflow-x-auto py-4 px-2 scrollbar-hide">
+        <a href="pembukaan.html" class="bg-[#e6d7c3] text-[#003060] px-4 py-2 rounded-full hover:bg-[#efeae4] transition duration-300">pembukaan</a>
+        <a href="keseruan.html" class="bg-[#e6d7c3] text-[#003060] px-4 py-2 rounded-full hover:bg-[#efeae4] transition duration-300">keseruan</a>
+        <a href="pendidikan.html" class="bg-[#e6d7c3] text-[#003060] px-4 py-2 rounded-full hover:bg-[#efeae4] transition duration-300">Mengajar</a>
+        <a href="Ngaji.html" class="bg-[#e6d7c3] text-[#003060] px-4 py-2 rounded-full hover:bg-[#efeae4] transition duration-300">Ngaji</a>
+        <a href="kwt.html" class="bg-[#e6d7c3] text-[#003060] px-4 py-2 rounded-full hover:bg-[#efeae4] transition duration-300">Kwt</a>
+        <a href="Prodak.html" class="bg-[#e6d7c3] text-[#003060] px-4 py-2 rounded-full hover:bg-[#efeae4] transition duration-300">Produk</a>
+        <a href="berkebun.html" class="bg-[#e6d7c3] text-[#003060] px-4 py-2 rounded-full hover:bg-[#efeae4] transition duration-300">Berkebun</a>
+        <a href="momen.html" class="bg-[#e6d7c3] text-[#003060] px-4 py-2 rounded-full hover:bg-[#efeae4] transition duration-300">Momen</a>
+        <a href="penutupan.html" class="bg-[#e6d7c3] text-[#003060] px-4 py-2 rounded-full hover:bg-[#efeae4] transition duration-300">penutupan</a>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Image 1 -->
+     <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/1.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+        </div>
+
+        <!-- Image 2 -->
+     <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/2.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+ />
+          </div>
+        </div>
+
+        <!-- Image 3 -->
+         <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/3.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+         <div class="p-4">
+          </div>
+        </div>
+         <!-- Image 3 -->
+         <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/30.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+         <div class="p-4">
+          </div>
+        </div>
+        <!-- Image 3 -->
+         <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/4.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+         <div class="p-4">
+          </div>
+        </div>
+        <!-- Image 3 -->
+         <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/27.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+         <div class="p-4">
+          </div>
+        </div>
+        <!-- Image 3 -->
+         <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/28.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+         <div class="p-4">
+          </div>
+        </div>
+        <!-- Image 3 -->
+         <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/29.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+         <div class="p-4">
+          </div>
+        </div>
+
+        <!-- Image 3 -->
+         <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/32.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+         <div class="p-4">
+          </div>
+        </div>
+        <!-- Image 3 -->
+         <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/33.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+         <div class="p-4">
+          </div>
+        </div>
+        <!-- Image 3 -->
+         <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/34.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+         <div class="p-4">
+          </div>
+        </div>
+        <!-- Image 3 -->
+         <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/35.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+         <div class="p-4">
+          </div>
+        </div>
+        <!-- Image 3 -->
+         <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/36.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+         <div class="p-4">
+          </div>
+        </div>
+        
+        <!-- Image 3 -->
+         <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/38.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+         <div class="p-4">
+          </div>
+        </div>
+        <!-- Image 3 -->
+         <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/39.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+         <div class="p-4">
+          </div>
+        </div>
+        <!-- Image 3 -->
+         <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/40.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+         <div class="p-4">
+          </div>
+        </div>
+        <!-- Image 3 -->
+         <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/26.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+         <div class="p-4">
+          </div>
+        </div>
+
+         <!-- Image 3 -->
+         <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/19.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+         <div class="p-4">
+
+          </div>
+        </div>
+ <!-- Image 3 -->
+         <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/20.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+         <div class="p-4">
+        
+          </div>
+        </div>
+ <!-- Image 3 -->
+         <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/21.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+         <div class="p-4">
+       
+          </div>
+        </div>
+ <!-- Image 3 -->
+         <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/22.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+         <div class="p-4">
+    
+          </div>
+        </div>
+ <!-- Image 3 -->
+         <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/31.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+         <div class="p-4">
+         
+          </div>
+        </div>
+
+<!-- Image 3 -->
+         <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/17.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+         <div class="p-4">
+          
+          </div>
+          
+        </div>
+        <!-- Image 3 -->
+         <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/23.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+         <div class="p-4">
+          
+          </div>
+          
+        </div>
+         <!-- Image 3 -->
+         <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/24.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+         <div class="p-4">
+         
+          </div>
+          
+        </div>
+        <!-- Image 3 -->
+         <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/18.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+         <div class="p-4">
+         
+          </div>
+        </div>
+        <!-- Image 4 -->
+         <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/4.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+        <div class="p-4">
+         
+          </div>
+        </div>
+ <!-- Image 4 -->
+         <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/25.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+        <div class="p-4">
+         
+          </div>
+        </div>
+        <!-- Image 5 -->
+       <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/5.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+         <div class="p-4">
+          
+          </div>
+        </div>
+        <!-- Image 5 -->
+       <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/7.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-4">
+            
+          </div>
+        </div>
+        <!-- Image 5 -->
+       <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/8.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-4">
+        
+          </div>
+        </div>
+        <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/9.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-4">
+           
+          </div>
+        </div>
+<div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/10.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-4">
+            
+          </div>
+        </div>
+<div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/11.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-4">
+            
+          </div>
+        </div>
+<div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/12.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-4">
+           
+          </div>
+        </div>
+<div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/13.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-4">
+           
+          </div>
+        </div>
+<div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/14.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-4">
+           
+          </div>
+        </div>
+<div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/15.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-4">
+            
+          </div>
+        </div>
+
+
+        <!-- Image 6 -->
+        <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[75%]">
+            <img
+              src="dokumentasi/6.jpg"
+              alt="123 "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-4">
+          
+          </div>
+        </div>
+      </div>
+    </div>
+
+   <!-- Footer -->
+<footer class="bg-hijautua text-krem py-8">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <h4 class="text-xl font-bold mb-4 text-[#f3e9d2]">KKN Navina Dhara</h4>
+        <p class="text-[#f3e9d2]">
+          Selamat datang di situs resmi Tim KKN Kelompok 10 "Navina Dhara" Universitas Al Ghifari 2025. Kami adalah sekelompok mahasiswa yang membawa semangat kebaruan untuk mengabdi, berkolaborasi dengan masyarakat, dan menciptakan perubahan positif
+        </p>
+      </div>
+      <div>
+        <h4 class="text-xl font-bold mb-4 text-[#f3e9d2]">Kontak</h4>
+        <p class="text-[#f3e9d2]">Email: navinadhara@gmail.com</p>
+      </div>
+      <div>
+        <h4 class="text-xl font-bold mb-4 text-[#f3e9d2]">Media Sosial</h4>
+        <div class="flex flex-col space-y-2">
+          <a href="https://www.instagram.com/kkn__navinadhara/" target="_blank" class="text-[#f3e9d2] hover:text-emas">Instagram</a>
+          <a href="https://www.tiktok.com/@navina.dhara?_t=ZS-8wENJvW06Fd&_r=1&fbclid=PAZXh0bgNhZW0CMTEAAac5Zr-oNurOyPnrWSiN9Z8AQ7oC2-sPn52cZkxLcoaxY4HA1UfPVD2RqwbgnA_aem_lcXf0ASi2AVKPCIiDkph-w" target="_blank" class="text-[#f3e9d2] hover:text-emas">TikTok</a>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-emas mt-8 pt-8 text-center">
+      <p class="text-[#f3e9d2]">
+        &copy; 2025 KKN Navina Dhara. All rights reserved.
+      </p>
+    </div>
+  </div>
+</footer>
+   
+
+</script>
+<script>
+  const btn = document.getElementById("mobile-menu-button");
+  const menu = document.getElementById("mobile-menu");
+  if (btn && menu) {
+    btn.addEventListener("click", () => {
+      menu.classList.toggle("hidden");
+    });
+  }
+</script>
+</body>
+</html>

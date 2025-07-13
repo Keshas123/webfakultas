@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tim - KKN Navina Dhara</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              hijautua: "#003060",
+              krem: "#f3e9d2",
+              birulogo: "#2a5c6a",
+              emas: "#bfa14a",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-[#efeae4]">
+    <!-- Navbar -->
+    <nav class="sticky top-0 bg-hijautua text-krem shadow-lg z-50">
+      <div class="container mx-auto px-4">
+        <div class="flex justify-between items-center h-16">
+          <div class="flex items-center space-x-3">
+            <img
+              src="assets/logo.jpg"
+              alt="Logo KKN Distaradeva"
+              class="h-10 w-10 rounded-full border-2 border-emas bg-krem"
+            />
+            <a href="index.html" class="text-xl font-bold text-krem"
+              >KKN Navina Dhara</a
+            >
+          </div>
+          <div class="hidden md:flex space-x-8">
+            <a href="index.html" class="hover:text-emas transition duration-300"
+              >Beranda</a
+            >
+            <a
+              href="tentang.html"
+              class="hover:text-emas transition duration-300"
+              >Tentang Kami</a
+            >
+            <a
+              href="program.html"
+              class="hover:text-emas transition duration-300"
+              >Program Kerja</a
+            >
+            <a
+              href="dokumentasi.html"
+              class="hover:text-emas transition duration-300"
+              >Dokumentasi</a
+            >
+            <a href="tim.html" class="hover:text-emas transition duration-300"
+              >Tim</a
+            >
+            <a
+              href="kontak.html"
+              class="hover:text-emas transition duration-300"
+              >Kontak</a
+            >
+          </div>
+          <div class="md:hidden">
+            <button
+              id="mobile-menu-button"
+              class="text-krem hover:text-emas focus:outline-none"
+            >
+              <svg
+                class="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div
+          id="mobile-menu"
+          class="md:hidden hidden flex-col space-y-2 mt-2 bg-hijautua rounded-lg shadow-lg p-4"
+        >
+          <a
+            href="index.html"
+            class="block hover:text-emas transition duration-300"
+            >Beranda</a
+          >
+          <a
+            href="tentang.html"
+            class="block hover:text-emas transition duration-300"
+            >Tentang Kami</a
+          >
+          <a
+            href="program.html"
+            class="block hover:text-emas transition duration-300"
+            >Program Kerja</a
+          >
+          <a
+            href="dokumentasi.html"
+            class="block hover:text-emas transition duration-300"
+            >Dokumentasi</a
+          >
+          <a
+            href="tim.html"
+            class="block hover:text-emas transition duration-300"
+            >Tim</a
+          >
+          <a
+            href="kontak.html"
+            class="block hover:text-emas transition duration-300"
+            >Kontak</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- Header Section -->
+    <div class="bg-hijautua text-krem py-16">
+      <div class="container mx-auto px-4 text-center">
+        <h1 class="text-4xl font-bold mb-8 text-[#003060]">Tim Kami</h1>
+        <div class="bg-[#e6d7c3] rounded-lg shadow-lg p-8">
+          <h2 class="text-2xl font-bold mb-4 text-[#003060]">
+            Tim KKN Navina Dhara
+          </h2>
+          <p class="mb-6 text-[#003060]">
+            Tim KKN Navina Dhara terdiri dari mahasiswa-mahasiswa Universitas Al
+            Ghifari yang berdedikasi untuk melaksanakan program pengabdian
+            masyarakat di Desa Ciburial, Kec. Cimenyan, Kabupaten Bandung.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Team Section -->
+    <div class="container mx-auto px-4 py-16">
+      <!-- Dosen Pembimbing -->
+      <div class="mb-16">
+        <h2 class="text-3xl font-bold text-center mb-8 text-[#003060]">Dosen Pembimbing</h2>
+        <div class="max-w-2xl mx-auto bg-[#e6d7c3] rounded-lg shadow-lg p-8">
+          <div class="flex items-center space-x-6">
+            <div class="w-32 h-32 rounded-full overflow-hidden">
+              <img
+                src="foto/1.1.png"
+                alt="Dosen Pembimbing"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-[#003060]">
+                Iin Endah Setiawati S.I.P.,M.A.P.
+              </h3>
+              <p class="text-[#003060]">Dosen Pembimbing Lapangan</p>
+              <p class="text-[#003060] mt-2">Administrasi Negara</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Struktur & Anggota Tim -->
+      <h2 class="text-3xl font-bold text-center mb-8 text-[#003060]">
+        Struktur & Anggota Tim
+      </h2>
+
+      <!-- Inti Kelompok -->
+      <h3 class="text-2xl font-bold mb-4 text-[#003060]">Inti</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+        <!-- Ilham -->
+        <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[100%]">
+            <img
+              src="foto/1.png"
+              alt="Ilham Sonjaya"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[#003060] mb-2">Ilham Sonjaya</h3>
+            <p class="text-[#003060]">KETUA KKN NAVINADHARA</p>
+            <p class="text-[#003060]">Farmasi</p>
+          </div>
+        </div>
+        <!-- Aeni -->
+        <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[100%]">
+            <img
+              src="foto/2.png"
+              alt="Aeni"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[#003060] mb-2">Aeni Marini</h3>
+            <p class="text-[#003060]">BENDAHARA1</p>
+            <p class="text-[#003060]">Farmasi</p>
+          </div>
+        </div>
+        <!-- epa -->
+        <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[100%]">
+            <img
+              src="foto/19.png"
+              alt="epa"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[#003060] mb-2">Epa Panziah</h3>
+            <p class="text-[#003060]">BENDAHARA 2</p>
+            <p class="text-[#003060]">Hubungan Internasional</p>
+          </div>
+          
+        </div>
+        <!-- tia -->
+        <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[100%]">
+            <img
+              src="foto/8.png"
+              alt="tia"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[#003060] mb-2">Tia Sri Mulyani</h3>
+            <p class="text-[#003060]">SEKRETARIS</p>
+            <p class="text-[#003060]">Administrasi Negara</p>
+          </div>
+          
+        </div>
+      </div>
+
+      <!-- Divisi Acara -->
+      <h3 class="text-2xl font-bold mb-4 text-[#003060]">Divisi Acara</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+        <!-- dila -->
+        <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[100%]">
+            <img
+              src="foto/6.png"
+              alt="dila"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[#003060] mb-2">Fadhillah Putri Sudrajat </h3>
+            <p class="text-[#003060]">KOOR ACARA</p>
+            <p class="text-[#003060]">Hubungan Internasional </p>
+          </div>
+        </div>
+        <!-- Rina Rosalina  -->
+        <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[100%]">
+            <img
+              src="foto/5.png"
+              alt="Rina Rosalina "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[#003060] mb-2">Rina Rosalina </h3>
+            <p class="text-[#003060]">ACARA</p>
+            <p class="text-[#003060]">Farmasi</p>
+          </div>
+        </div>
+        <!-- Sahrul Ramadhan  -->
+        <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[100%]">
+            <img
+              src="foto/7.png"
+              alt="Sahrul Ramadhan "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[#003060] mb-2">Sahrul Ramadhan </h3>
+            <p class="text-[#003060]">ACARA</p>
+            <p class="text-[#003060]">Farmasi</p>
+          </div>
+        </div>
+        
+        <!-- N. Ghina Nur Alinda  -->
+        <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[100%]">
+            <img
+              src="foto/4.png"
+              alt="N. Ghina Nur Alinda "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[#003060] mb-2">N. Ghina Nur Alinda</h3>
+            <p class="text-[#003060]">ACARA</p>
+            <p class="text-[#003060]">Farmasi</p>
+          </div>
+        </div>
+        <!-- Anita Febriyanti   -->
+        <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[100%]">
+            <img
+              src="foto/3.png"
+              alt="Anita Febriyanti  "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[#003060] mb-2">Anita Febriyanti  </h3>
+            <p class="text-[#003060]">ACARA</p>
+            <p class="text-[#003060]">Farmasi</p>
+          </div>
+        </div>
+        <!-- Cep Agni    -->
+        <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[100%]">
+            <img
+              src="foto/20.png"
+              alt="Cep Agni "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[#003060] mb-2">Cep Agni </h3>
+            <p class="text-[#003060]">ACARA</p>
+            <p class="text-[#003060]">Hubungan Internasional</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Divisi Hubungan -->
+      <h3 class="text-2xl font-bold mb-4 text-[#003060]">Divisi HUMAS</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+        <!-- Rd Diana Dinar Wangsih  -->
+        <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[100%]">
+            <img
+              src="foto/11.png"
+              alt="Rd Diana Dinar Wangsih "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[#003060] mb-2">Rd Diana Dinar Wangsih </h3>
+            <p class="text-[#003060]">KOOR HUMAS</p>
+            <p class="text-[#003060]">Administrasi Negara</p>
+          </div>
+        </div>
+        <!-- Dimas Alfiato -->
+        <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[100%]">
+            <img
+              src="foto/10.png"
+              alt="Dimas Alfiato "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[#003060] mb-2">
+             Dimas Alfiato 
+            </h3>
+            <p class="text-[#003060]">HUMAS</p>
+            <p class="text-[#003060]">Farmasi</p>
+          </div>
+        </div>
+        <!-- Syifahul Qolbi Aulia  -->
+        <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[100%]">
+            <img
+              src="foto/9.png"
+              alt="Syifahul Qolbi Aulia "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[#003060] mb-2">
+              Syifahul Qolbi Aulia 
+            </h3>
+            <p class="text-[#003060]">HUMAS</p>
+            <p class="text-[#003060]">Farmasi</p>
+          </div>
+        </div>  
+      </div>
+          
+      
+      <!-- Divisi pdd -->
+      <h3 class="text-2xl font-bold mb-4 text-[#003060]">Divisi PDD</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+        <!-- Rizki Maulana  -->
+        <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[100%]">
+            <img
+              src="foto/12.png"
+              alt="Rizki Maulana "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[#003060] mb-2">
+             Rizki Maulana 
+            </h3>
+            <p class="text-[#003060]">KOOR PDD</p>
+            <p class="text-[#003060]">Farmasi</p>
+          </div>
+        </div>
+        <!-- Nur Kesha Sophiawati  -->
+        <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[100%]">
+            <img
+              src="foto/13.png"
+              alt="Nur Kesha Sophiawati "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[#003060] mb-2">
+              Nur Kesha Sophiawati
+            </h3>
+            <p class="text-[#003060]">PDD</p>
+            <p class="text-[#003060]">Sistem Informasi</p>
+          </div>
+        </div>
+        <!-- Nopa Subagja  -->
+        <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[100%]">
+            <img
+              src="foto/14.png"
+              alt="Nopa Subagja "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[#003060] mb-2">Nopa Subagja </h3>
+            <p class="text-[#003060]">PDD</p>
+            <p class="text-[#003060]">Teknik Informatika</p>
+          </div>
+        </div>
+        <!-- Shofa Asri Rahayu  -->
+        <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[100%]">
+            <img
+              src="foto/21.png"
+              alt="Shofa Asri Rahayu "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[#003060] mb-2">
+              Shofa Asri Rahayu 
+            </h3>
+            <p class="text-[#003060]">PDD</p>
+            <p class="text-[#003060]">Farnmasi</p>
+          </div>
+        </div>
+      </div>
+      
+
+      
+      <!-- Divisi KONSUMSI -->
+      <h3 class="text-2xl font-bold mb-4 text-[#003060]">Divisi Konsumsi</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+        <!-- Alvi Livza Fauziyah  -->
+        <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[100%]">
+            <img
+              src="foto/15.png"
+              alt="Alvi Livza Fauziyah "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[#003060] mb-2">
+              Alvi Livza Fauziyah 
+            </h3>
+            <p class="text-[#003060]">KOOR KONSUMSI</p>
+            <p class="text-[#003060]">Farmasi</p>
+          </div>
+        </div>
+        <!-- Raghi Talla Fadiya  -->
+        <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[100%]">
+            <img
+              src="foto/16.png"
+              alt="Raghi Talla Fadiya "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[#003060] mb-2">
+              Raghi Thalla Fadiya 
+            </h3>
+            <p class="text-[#003060]">KONSUMSI</p>
+            <p class="text-[#003060]">Farmasi</p>
+          </div>
+        </div>
+        </div>
+       <!-- Divisi LOGISTIK -->
+      <h3 class="text-2xl font-bold mb-4 text-[#003060]">Divisi logistik</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+        <!-- Muhammad Yasin Abdillah   -->
+        <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[100%]">
+            <img
+              src="foto/17.png"
+              alt="Muhammad Yasin Abdillah  "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[#003060] mb-2">
+             Muhammad Yasin Abdillah  
+            </h3>
+            <p class="text-[#003060]">KOOR LOGISTIK</p>
+            <p class="text-[#003060]">Manajemen</p>
+          </div>
+        </div>
+        <!-- Purwitasari   -->
+        <div class="bg-[#e6d7c3] rounded-lg shadow-lg overflow-hidden">
+          <div class="relative pb-[100%]">
+            <img
+              src="foto/18.png"
+              alt="Purwitasari  "
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[#003060] mb-2">
+              Purwitasari  
+            </h3>
+            <p class="text-[#003060]">LOGISTIK</p>
+            <p class="text-[#003060]">Farmasi</p>
+          </div>
+        </div>  
+        </div>
+        </div>
+      </div>
+
+    
+
+    <!-- Footer -->
+<footer class="bg-hijautua text-krem py-8">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <h4 class="text-xl font-bold mb-4 text-[#f3e9d2]">KKN Navina Dhara</h4>
+        <p class="text-[#f3e9d2]">
+          Selamat datang di situs resmi Tim KKN Kelompok 10 "Navina Dhara" Universitas Al Ghifari 2025. Kami adalah sekelompok mahasiswa yang membawa semangat kebaruan untuk mengabdi, berkolaborasi dengan masyarakat, dan menciptakan perubahan positif
+        </p>
+      </div>
+      <div>
+        <h4 class="text-xl font-bold mb-4 text-[#f3e9d2]">Kontak</h4>
+        <p class="text-[#f3e9d2]">Email: navinadhara@gmail.com</p>
+      </div>
+      <div>
+        <h4 class="text-xl font-bold mb-4 text-[#f3e9d2]">Media Sosial</h4>
+        <div class="flex flex-col space-y-2">
+          <a href="https://www.instagram.com/kkn__navinadhara/" target="_blank" class="text-[#f3e9d2] hover:text-emas">Instagram</a>
+          <a href="https://www.tiktok.com/@navina.dhara?_t=ZS-8wENJvW06Fd&_r=1&fbclid=PAZXh0bgNhZW0CMTEAAac5Zr-oNurOyPnrWSiN9Z8AQ7oC2-sPn52cZkxLcoaxY4HA1UfPVD2RqwbgnA_aem_lcXf0ASi2AVKPCIiDkph-w" target="_blank" class="text-[#f3e9d2] hover:text-emas">TikTok</a>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-emas mt-8 pt-8 text-center">
+      <p class="text-[#f3e9d2]">
+        &copy; 2025 KKN Navina Dhara. All rights reserved.
+      </p>
+    </div>
+  </div>
+</footer>
+   
+
+</script>
+<script>
+  const btn = document.getElementById("mobile-menu-button");
+  const menu = document.getElementById("mobile-menu");
+  if (btn && menu) {
+    btn.addEventListener("click", () => {
+      menu.classList.toggle("hidden");
+    });
+  }
+</script>
+</body>
+</html>
