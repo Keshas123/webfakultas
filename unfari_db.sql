@@ -58,6 +58,7 @@ CREATE TABLE `alumni` (
   `image` varchar(255) DEFAULT NULL,
   `linkedin` varchar(255) DEFAULT NULL,
   `instagram` varchar(255) DEFAULT NULL,
+  `prodi_id` int(11) NOT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -149,7 +150,9 @@ CREATE TABLE `dosen` (
   `photo` varchar(255) DEFAULT NULL,
   `email` varchar(255) DEFAULT NULL,
   `linkedin` varchar(255) DEFAULT NULL,
-  `instagram` varchar(255) DEFAULT NULL
+  `instagram` varchar(255) DEFAULT NULL,
+  `prodi_id` int(11) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -537,6 +540,17 @@ ALTER TABLE `admins`
 ALTER TABLE `alumni`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
+-- --------------------------------------------------------
+
+--
+-- Constraints for table `alumni`
+--
+ALTER TABLE `alumni`
+  ADD CONSTRAINT `alumni_prodi_id_fk`
+  FOREIGN KEY (`prodi_id`) REFERENCES `program_studi` (`id`)
+  ON UPDATE CASCADE
+  ON DELETE RESTRICT;
+
 --
 -- AUTO_INCREMENT for table `berita`
 --
@@ -560,6 +574,17 @@ ALTER TABLE `dekan`
 --
 ALTER TABLE `dosen`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+-- --------------------------------------------------------
+
+--
+-- Constraints for table `dosen`
+--
+ALTER TABLE `dosen`
+  ADD CONSTRAINT `dosen_prodi_id_fk`
+  FOREIGN KEY (`prodi_id`) REFERENCES `program_studi` (`id`)
+  ON UPDATE CASCADE
+  ON DELETE RESTRICT;
 
 --
 -- AUTO_INCREMENT for table `downloads`

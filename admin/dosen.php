@@ -28,10 +28,12 @@ if ($action === 'add' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $linkedin = $_POST['linkedin'] ?? '';
     $instagram = $_POST['instagram'] ?? '';
     $photo = upload_image($_FILES['photo'] ?? null);
-    $photo_val = $photo ? $photo : ''; // Pastikan tidak null
+$photo_val = $photo ? $photo : ''; // Pastikan tidak null
 
-    $stmt = $conn->prepare('INSERT INTO dosen (name, title, bio, email, linkedin, instagram, photo) VALUES (?, ?, ?, ?, ?, ?, ?)');
-    $stmt->bind_param('sssssss', $name, $title, $bio, $email, $linkedin, $instagram, $photo_val);
+    $prodi_id = (int)($_POST['prodi_id'] ?? 0);
+
+    $stmt = $conn->prepare('INSERT INTO dosen (name, title, bio, email, linkedin, instagram, photo, prodi_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
+    $stmt->bind_param('ssssssssi', $name, $title, $bio, $email, $linkedin, $instagram, $photo_val, $prodi_id);
     $stmt->execute();
     header('Location: dosen.php'); exit;
 }
@@ -45,8 +47,8 @@ if ($action === 'edit' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $instagram = $_POST['instagram'] ?? '';
     $photo = upload_image($_FILES['photo'] ?? null);
     if ($photo) {
-        $stmt = $conn->prepare('UPDATE dosen SET name=?, title=?, bio=?, email=?, linkedin=?, instagram=?, photo=? WHERE id=?');
-        $stmt->bind_param('sssssssi', $name, $title, $bio, $email, $linkedin, $instagram, $photo, $id);
+$stmt = $conn->prepare('UPDATE dosen SET name=?, title=?, bio=?, email=?, linkedin=?, instagram=?, photo=?, prodi_id=? WHERE id=?');
+        $stmt->bind_param('sssssssis', $name, $title, $bio, $email, $linkedin, $instagram, $photo, $prodi_id, $id);
     } else {
         $stmt = $conn->prepare('UPDATE dosen SET name=?, title=?, bio=?, email=?, linkedin=?, instagram=? WHERE id=?');
         $stmt->bind_param('ssssssi', $name, $title, $bio, $email, $linkedin, $instagram, $id);
@@ -64,7 +66,7 @@ if ($action === 'delete') {
 }
 
 $rows = [];
-$res = $conn->query('SELECT * FROM dosen ORDER BY id DESC');
+$res = $conn->query('SELECT dosen.*, program_studi.name AS prodi_name FROM dosen LEFT JOIN program_studi ON dosen.prodi_id = program_studi.id ORDER BY dosen.id DESC');
 if ($res) $rows = $res->fetch_all(MYSQLI_ASSOC);
 ?>
 <!doctype html>
@@ -113,7 +115,24 @@ if ($res) $rows = $res->fetch_all(MYSQLI_ASSOC);
           <div><label class="block text-sm font-bold text-gray-700 mb-1">Biografi Singkat</label><textarea name="bio" rows="4" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-hijautua"><?php echo htmlspecialchars($row['bio'] ?? ''); ?></textarea></div>
           <div><label class="block text-sm font-bold text-gray-700 mb-1">Email</label><input name="email" value="<?php echo htmlspecialchars($row['email'] ?? ''); ?>" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-hijautua" placeholder="contoh@unfari.ac.id"></div>
           <div><label class="block text-sm font-bold text-gray-700 mb-1">Link LinkedIn</label><input name="linkedin" value="<?php echo htmlspecialchars($row['linkedin'] ?? ''); ?>" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-hijautua" placeholder="https://linkedin.com/in/..."></div>
-          <div><label class="block text-sm font-bold text-gray-700 mb-1">Link Instagram</label><input name="instagram" value="<?php echo htmlspecialchars($row['instagram'] ?? ''); ?>" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-hijautua" placeholder="https://instagram.com/..."></div>
+<div><label class="block text-sm font-bold text-gray-700 mb-1">Link Instagram</label><input name="instagram" value="<?php echo htmlspecialchars($row['instagram'] ?? ''); ?>" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-hijautua" placeholder="https://instagram.com/..."></div>
+
+          <?php
+$prodi_options = [];
+            $prodi_res = $conn->query('SELECT id, name FROM program_studi ORDER BY id');
+            if ($prodi_res) {
+              $prodi_options = $prodi_res->fetch_all(MYSQLI_ASSOC);
+            }
+          ?>
+          <div>
+            <label class="block text-sm font-bold text-gray-700 mb-1">Program Studi</label>
+            <select name="prodi_id" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-hijautua" required>
+              <option value="">-- Pilih Program Studi --</option>
+              <?php foreach ($prodi_options as $p): ?>
+                <option value="<?php echo (int)$p['id']; ?>" <?php echo ((int)($row['prodi_id'] ?? 0) === (int)$p['id']) ? 'selected' : ''; ?>><?php echo htmlspecialchars($p['name']); ?></option>
+              <?php endforeach; ?>
+            </select>
+          </div>
           <div>
             <label class="block text-sm font-bold text-gray-700 mb-1">Foto <?php echo $isEdit ? '(Biarkan kosong jika tidak diganti)' : ''; ?></label>
             <?php if ($isEdit && !empty($row['photo'])): ?>

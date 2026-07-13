@@ -23,6 +23,8 @@ if ($action === 'add' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $instagram = $_POST['instagram'] ?? '';
     $img = upload_image($_FILES['image'] ?? null);
     
+    // Skema pada unfari_db.sql tidak memiliki kolom prodi_id di tabel alumni,
+    // jadi simpan hanya field yang tersedia.
     $stmt = $conn->prepare('INSERT INTO alumni (name, graduation_year, major, description, job, linkedin, instagram, image) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
     $stmt->bind_param('ssssssss', $name, $year, $major, $desc, $job, $linkedin, $instagram, $img);
     $stmt->execute();
@@ -88,6 +90,7 @@ if ($res) $rows = $res->fetch_all(MYSQLI_ASSOC);
       </div>
     </div>
 
+
     <?php if ($action === 'addform' || $action === 'editform'): 
       $isEdit = ($action === 'editform');
       $row = [];
@@ -104,7 +107,22 @@ if ($res) $rows = $res->fetch_all(MYSQLI_ASSOC);
           <div><label class="block text-sm font-bold text-gray-700 mb-1">Nama Alumni</label><input name="name" value="<?php echo htmlspecialchars($row['name'] ?? ''); ?>" required class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-hijautua"></div>
           <div class="grid grid-cols-2 gap-4">
             <div><label class="block text-sm font-bold text-gray-700 mb-1">Tahun Lulus</label><input name="graduation_year" value="<?php echo htmlspecialchars($row['graduation_year'] ?? ''); ?>" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-hijautua" placeholder="Contoh: 2023"></div>
-            <div><label class="block text-sm font-bold text-gray-700 mb-1">Jurusan</label><input name="major" value="<?php echo htmlspecialchars($row['major'] ?? ''); ?>" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-hijautua" placeholder="Contoh: Teknik Informatika"></div>
+            <div>
+              <label class="block text-sm font-bold text-gray-700 mb-1">Program Studi</label>
+              <?php
+                $prodi_options = [];
+                $prodi_res = $conn->query('SELECT id, name FROM program_studi ORDER BY id');
+                if ($prodi_res) {
+                  $prodi_options = $prodi_res->fetch_all(MYSQLI_ASSOC);
+                }
+              ?>
+              <select name="prodi_id" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-hijautua" required>
+                <option value="">-- Pilih Program Studi --</option>
+                <?php foreach ($prodi_options as $p): ?>
+                  <option value="<?php echo (int)$p['id']; ?>" <?php echo ((int)($row['prodi_id'] ?? 0) === (int)$p['id']) ? 'selected' : ''; ?>><?php echo htmlspecialchars($p['name']); ?></option>
+                <?php endforeach; ?>
+              </select>
+            </div>
           </div>
           <div><label class="block text-sm font-bold text-gray-700 mb-1">Pekerjaan Saat Ini</label><input name="job" value="<?php echo htmlspecialchars($row['job'] ?? ''); ?>" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-hijautua" placeholder="Contoh: Software Engineer di Google"></div>
           <div><label class="block text-sm font-bold text-gray-700 mb-1">Deskripsi / Testimoni</label><textarea name="description" rows="4" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-hijautua"><?php echo htmlspecialchars($row['description'] ?? ''); ?></textarea></div>
