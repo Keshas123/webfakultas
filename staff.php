@@ -18,7 +18,7 @@ if (isset($conn) && !$conn->connect_error) {
 }
 ?>
 <!doctype html>
-<html lang="id" class="h-100">
+<html lang="id">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -260,7 +260,7 @@ if (isset($conn) && !$conn->connect_error) {
           }
 
           if (!data.email && !data.linkedin && !data.instagram) {
-              socialContainer.innerHTML = '<span class="text-muted fst-italic">Tidak ada informasi kontak.</span>';
+              socialContainer.innerHTML = '<span class="text-xs text-gray-400 italic">Tidak ada informasi kontak.</span>';
           }
 
           document.getElementById('staffModal').classList.remove('hidden');

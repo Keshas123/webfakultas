@@ -40,9 +40,34 @@ if (isset($conn) && !$conn->connect_error) {
       body { font-family: 'Poppins', sans-serif; }
       .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
       .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+      /* BB Nav fade transition */
+      #bb-page-overlay{pointer-events:none;position:fixed;inset:0;z-index:9999;background:rgba(59,130,246,0.25);opacity:0;transition:opacity .14s ease;}
+      #bb-page-overlay.bb-show{opacity:1;}
     </style>
   </head>
   <body class="bg-krem min-h-screen">
+
+    <div id="bb-page-overlay"></div>
+    <script>
+      (function(){
+        function shouldIntercept(el){
+          if(!el||!el.closest)return false;
+          if(!el.closest('nav'))return false;
+          if(el.tagName==='BUTTON')return false;
+          const href=el.getAttribute('href')||'';
+          return !!href && !href.startsWith('#') && !href.startsWith('javascript:');
+        }
+        document.addEventListener('click',function(e){
+          const a=e.target&&e.target.closest?e.target.closest('a'):null;
+          if(!shouldIntercept(a))return;
+          e.preventDefault();
+          document.getElementById('bb-page-overlay').classList.add('bb-show');
+          const href=a.getAttribute('href');
+          setTimeout(function(){window.location.href=href;},140);
+        },true);
+      })();
+    </script>
     <!-- Navbar -->
     <nav class="sticky top-0 bg-hijautua text-krem shadow-lg z-50">
      <div class="container mx-auto px-4">
@@ -222,7 +247,6 @@ if (isset($conn) && !$conn->connect_error) {
           if (sessionStorage.getItem(sessionStorageKey) === 'true') {
               button.classList.add('text-red-500');
               button.classList.remove('hover:text-red-500');
-              button.disabled = true;
           }
 
           button.addEventListener('click', async (event) => {
@@ -235,12 +259,17 @@ if (isset($conn) && !$conn->connect_error) {
                       body: `id=${itemId}&type=${itemType}`
                   });
                   const data = await response.json();
-                  if (data.success || data.message === 'Already liked this item.') {
+                  if (data.success) {
                       likeCountSpan.textContent = data.likes;
-                      sessionStorage.setItem(sessionStorageKey, 'true');
-                      button.classList.add('text-red-500');
-                      button.classList.remove('hover:text-red-500');
-                      button.disabled = true;
+                      if (data.liked) {
+                          sessionStorage.setItem(sessionStorageKey, 'true');
+                          button.classList.add('text-red-500');
+                          button.classList.remove('hover:text-red-500');
+                      } else {
+                          sessionStorage.removeItem(sessionStorageKey);
+                          button.classList.remove('text-red-500');
+                          button.classList.add('hover:text-red-500');
+                      }
                   }
               } catch (error) {
                   console.error('Error sending like request:', error);

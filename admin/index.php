@@ -185,12 +185,12 @@ if ($table_check_visitor && $table_check_visitor->num_rows > 0) {
 
       foreach ($menus as $menu) {
         echo '
-        <div class="col">
-        <a href="' . $menu['link'] . '" class="card menu-item h-100 shadow-sm border-start border-5 border-primary text-decoration-none">
-          <div class="card-body d-flex flex-column">
-            <div class="menu-icon mb-3">' . $menu['icon'] . '</div>
-            <h3 class="h5 card-title text-dark">' . $menu['title'] . '</h3>
-            <p class="card-text text-muted small">' . $menu['desc'] . '</p>
+        <div>
+        <a href="' . $menu['link'] . '" class="menu-item">
+          <div>
+            <div class="menu-icon">' . $menu['icon'] . '</div>
+            <h3>' . $menu['title'] . '</h3>
+            <p>' . $menu['desc'] . '</p>
           </div>
         </a>';
         echo '</div>';
@@ -198,12 +198,11 @@ if ($table_check_visitor && $table_check_visitor->num_rows > 0) {
       ?>
     </div>
     
-    <div class="text-center mt-5 pt-4 border-top border-light footer-link">
-        <a href="../index.php" target="_blank" class="text-primary fw-bold text-decoration-none">
+    <div class="footer-link">
+        <a href="../index.php" target="_blank">
             Lihat Website Utama &rarr;
         </a>
     </div>
   </div>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

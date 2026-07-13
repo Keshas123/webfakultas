@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->bind_param('ssss', $name, $title, $message, $photo);
         $stmt->execute();
     }
-    header('Location: dekan.php'); exit; // Segarkan halaman setelah simpan
+    header('Location: dekan.php?updated=1'); exit; // Segarkan halaman setelah simpan + tandai sukses
 }
 
 // Ambil data dekan yang ada saat ini untuk ditampilkan di dalam kotak input (form)
@@ -55,7 +55,14 @@ $row = $res_dekan ? $res_dekan->fetch_assoc() : null;
         <a href="index.php" class="text-gray-600 hover:text-hijautua transition">Dashboard</a>
       </div>
 
-      <form method="post" enctype="multipart/form-data" class="space-y-5">
+      <?php if (isset($_GET['updated'])): ?>
+        <div class="mb-5 flex items-center gap-2 bg-green-100 border border-green-300 text-green-800 text-sm font-semibold px-4 py-3 rounded">
+          <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+          Data ini berhasil diperbaharui
+        </div>
+      <?php endif; ?>
+
+      <form method="post" enctype="multipart/form-data" class="space-y-5" onsubmit="return confirm('Simpan perubahan ini?')">
         <?php echo csrf_input(); ?>
         <div><label class="block text-sm font-bold text-gray-700 mb-1">Nama Lengkap</label><input name="name" value="<?php echo htmlspecialchars($row['name'] ?? ''); ?>" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-hijautua"></div>
         <div><label class="block text-sm font-bold text-gray-700 mb-1">Jabatan</label><input name="title" value="<?php echo htmlspecialchars($row['title'] ?? ''); ?>" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-hijautua"></div>

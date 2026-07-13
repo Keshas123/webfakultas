@@ -4,6 +4,20 @@ require_once 'config.php';
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 $berita = null;
 
+// Menentukan tombol "kembali" berdasarkan asal halaman (tanpa mengubah perilaku default dari Beranda)
+$from = isset($_GET['from']) ? $_GET['from'] : '';
+
+if ($from === 'informasi') {
+    $back_url = 'informasi.php';
+    $back_label = 'Kembali ke Informasi';
+} elseif ($from === 'berita') {
+    $back_url = 'berita.php';
+    $back_label = 'Kembali ke Berita Terbaru';
+} else {
+    $back_url = 'index.php#berita-kegiatan';
+    $back_label = 'Kembali ke Beranda';
+}
+
 if ($id > 0) {
     $stmt = $conn->prepare("SELECT * FROM berita WHERE id = ?");
     $stmt->bind_param("i", $id);
@@ -22,6 +36,8 @@ if ($id > 0) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><?php echo $berita ? htmlspecialchars($berita['title']) : 'Berita Tidak Ditemukan'; ?> - FTI</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -30,15 +46,46 @@ if ($id > 0) {
             colors: {
               hijautua: "#3b82f6",
               krem: "#fffff0",
-              birulogo: "#3b82f6",
               emas: "#FBBF24",
             },
           },
         },
       };
     </script>
+    <style>
+      body { font-family: 'Poppins', sans-serif; }
+    </style>
   </head>
   <body class="bg-[#fffff0]">
+
+    <!-- BB Nav consistency + fade transition (fade saja, cepat) -->
+    <style>
+      #bb-page-overlay{pointer-events:none;position:fixed;inset:0;z-index:9999;background:rgba(59,130,246,0.25);opacity:0;transition:opacity .14s ease;}
+      #bb-page-overlay.bb-show{opacity:1;}
+      nav a, nav button{font-size:0.95rem;line-height:1.25rem;padding-top:0.5rem;padding-bottom:0.5rem;}
+      nav a:hover{color:#fbbf24;}
+    </style>
+    <div id="bb-page-overlay"></div>
+    <script>
+      (function(){
+        function shouldIntercept(el){
+          if(!el||!el.closest)return false;
+          if(!el.closest('nav'))return false;
+          if(el.tagName==='BUTTON')return false;
+          const href=el.getAttribute('href')||'';
+          return !!href && !href.startsWith('#') && !href.startsWith('javascript:');
+        }
+        document.addEventListener('click',function(e){
+          const a=e.target&&e.target.closest?e.target.closest('a'):null;
+          if(!shouldIntercept(a))return;
+          e.preventDefault();
+          document.getElementById('bb-page-overlay').classList.add('bb-show');
+          const href=a.getAttribute('href');
+          setTimeout(function(){window.location.href=href;},140);
+        },true);
+      })();
+    </script>
+
     <!-- Navbar -->
     <nav class="sticky top-0 bg-hijautua text-krem shadow-lg z-50">
       <div class="container mx-auto px-4">
@@ -52,8 +99,27 @@ if ($id > 0) {
           </div>
           <div class="hidden md:flex space-x-8">
             <a href="index.php" class="hover:text-emas transition duration-300">Beranda</a>
-            <a href="tentang.php" class="hover:text-emas transition duration-300">Tentang Kami</a>
-            <a href="program.php" class="hover:text-emas transition duration-300">Program Studi</a>
+            <div class="relative group">
+              <button class="hover:text-emas transition duration-300 flex items-center focus:outline-none">
+                Tentang Kami
+                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+              </button>
+              <div class="absolute left-0 top-full w-72 bg-hijautua rounded-md shadow-lg hidden group-hover:block z-50">
+                <a href="tentang.php" class="block px-4 py-2 text-sm text-krem hover:text-emas transition duration-300">Sejarah dan Visi Misi</a>
+                <a href="struktur.php" class="block px-4 py-2 text-sm text-krem hover:text-emas transition duration-300">Pimpinan Fakultas dan Struktur Organisasi</a>
+                <a href="sumberdaya.php" class="block px-4 py-2 text-sm text-krem hover:text-emas transition duration-300">Sumber Daya</a>
+              </div>
+            </div>
+            <div class="relative group">
+              <button class="hover:text-emas transition duration-300 flex items-center focus:outline-none">
+                Program Studi
+                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+              </button>
+              <div class="absolute left-0 top-full w-72 bg-hijautua rounded-md shadow-lg hidden group-hover:block z-50">
+                <a href="sistem-informasi.php" class="block px-4 py-2 text-sm text-krem hover:text-emas transition duration-300">Sistem Informasi</a>
+                <a href="teknik-informatika.php" class="block px-4 py-2 text-sm text-krem hover:text-emas transition duration-300">Teknik Informatika</a>
+              </div>
+            </div>
             <a href="informasi.php" class="hover:text-emas transition duration-300">Informasi</a>
             <a href="karir.php" class="hover:text-emas transition duration-300">Karir Alumni</a>
             <a href="downloads.php" class="hover:text-emas transition duration-300">Unduhan</a>
@@ -71,8 +137,27 @@ if ($id > 0) {
         <!-- Mobile Menu -->
         <div id="mobile-menu" class="md:hidden hidden flex-col space-y-2 mt-2 bg-hijautua rounded-lg shadow-lg p-4 z-50">
           <a href="index.php" class="block hover:text-emas transition duration-300">Beranda</a>
-          <a href="tentang.php" class="block hover:text-emas transition duration-300">Tentang Kami</a>
-          <a href="program.php" class="block hover:text-emas transition duration-300">Program Studi</a>
+          <div class="space-y-1">
+            <button class="w-full text-left block hover:text-emas transition duration-300 flex justify-between items-center" onclick="document.getElementById('mobile-submenu-tentang').classList.toggle('hidden')">
+              Tentang Kami
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div id="mobile-submenu-tentang" class="hidden pl-4 space-y-2">
+              <a href="tentang.php" class="block text-sm text-krem hover:text-emas transition duration-300">Sejarah dan Visi Misi</a>
+              <a href="struktur.php" class="block text-sm text-krem hover:text-emas transition duration-300">Pimpinan Fakultas dan Struktur Organisasi</a>
+              <a href="sumberdaya.php" class="block text-sm text-krem hover:text-emas transition duration-300">Sumber Daya</a>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <button class="w-full text-left block hover:text-emas transition duration-300 flex justify-between items-center" onclick="document.getElementById('mobile-submenu-program').classList.toggle('hidden')">
+              Program Studi
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div id="mobile-submenu-program" class="hidden pl-4 space-y-2">
+              <a href="sistem-informasi.php" class="block text-sm text-krem hover:text-emas transition duration-300">Sistem Informasi</a>
+              <a href="teknik-informatika.php" class="block text-sm text-krem hover:text-emas transition duration-300">Teknik Informatika</a>
+            </div>
+          </div>
           <a href="informasi.php" class="block hover:text-emas transition duration-300">Informasi</a>
           <a href="karir.php" class="block hover:text-emas transition duration-300">Karir Alumni</a>
           <a href="downloads.php" class="block hover:text-emas transition duration-300">Unduhan</a>
@@ -89,11 +174,11 @@ if ($id > 0) {
         <!-- Latar belakang batik. Ganti 'assets/batik-baru.jpg' dengan path gambar Anda. -->
         <div class="absolute inset-0" style="background-image: url('assets/batik-baru.jpg'); background-size: cover; opacity: 0.1;"></div> 
         <div class="relative z-10">
-        <a href="index.php#berita-kegiatan" class="inline-flex items-center text-[#3b82f6] hover:text-hijautua font-semibold mb-8 transition-colors duration-300">
+        <a href="<?php echo htmlspecialchars($back_url); ?>" class="inline-flex items-center text-[#3b82f6] hover:text-hijautua font-semibold mb-8 transition-colors duration-300">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
             <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
           </svg>
-          Kembali ke Beranda
+          <?php echo htmlspecialchars($back_label); ?>
         </a>
         
         <?php if ($berita): ?>
@@ -150,7 +235,6 @@ if ($id > 0) {
 
           if (sessionStorage.getItem(sessionStorageKey) === 'true') {
               button.classList.add('text-red-500');
-              button.disabled = true;
           }
 
           button.addEventListener('click', async () => {
@@ -161,11 +245,15 @@ if ($id > 0) {
                       body: `id=${itemId}&type=${itemType}`
                   });
                   const data = await response.json();
-                  if (data.success || data.message === 'Already liked this item.') {
+                  if (data.success) {
                       button.querySelector('.like-count').textContent = data.likes;
-                      sessionStorage.setItem(sessionStorageKey, 'true');
-                      button.classList.add('text-red-500');
-                      button.disabled = true;
+                      if (data.liked) {
+                          sessionStorage.setItem(sessionStorageKey, 'true');
+                          button.classList.add('text-red-500');
+                      } else {
+                          sessionStorage.removeItem(sessionStorageKey);
+                          button.classList.remove('text-red-500');
+                      }
                   }
               } catch (error) {
                   console.error('Error:', error);

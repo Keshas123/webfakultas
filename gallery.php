@@ -15,6 +15,8 @@ if (isset($conn) && !$conn->connect_error) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Galeri Foto & Video - Fakultas Teknologi Informasi</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -23,13 +25,15 @@ if (isset($conn) && !$conn->connect_error) {
             colors: {
               hijautua: "#3b82f6",
               krem: "#fffff0",
-              birulogo: "#3b82f6",
               emas: "#FBBF24",
             },
           },
         },
       };
     </script>
+    <style>
+      body { font-family: 'Poppins', sans-serif; }
+    </style>
     <style>
       /* Gaya untuk modal */
       .modal-overlay {
@@ -68,26 +72,37 @@ if (isset($conn) && !$conn->connect_error) {
         margin: 0 auto;
       }
     </style>
-    <style>
-      /* Gaya untuk video responsif */
-      .responsive-video-container {
-        position: relative;
-        width: 100%;
-        padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
-        height: 0;
-        overflow: hidden;
-      }
-      .responsive-video-container iframe,
-      .responsive-video-container video {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-      }
-    </style>
   </head>
   <body class="bg-[#fffff0]">
+
+    <!-- BB Nav consistency + fade transition (fade saja, cepat) -->
+    <style>
+      #bb-page-overlay{pointer-events:none;position:fixed;inset:0;z-index:9999;background:rgba(59,130,246,0.25);opacity:0;transition:opacity .14s ease;}
+      #bb-page-overlay.bb-show{opacity:1;}
+      nav a, nav button{font-size:0.95rem;line-height:1.25rem;padding-top:0.5rem;padding-bottom:0.5rem;}
+      nav a:hover{color:#fbbf24;}
+    </style>
+    <div id="bb-page-overlay"></div>
+    <script>
+      (function(){
+        function shouldIntercept(el){
+          if(!el||!el.closest)return false;
+          if(!el.closest('nav'))return false;
+          if(el.tagName==='BUTTON')return false;
+          const href=el.getAttribute('href')||'';
+          return !!href && !href.startsWith('#') && !href.startsWith('javascript:');
+        }
+        document.addEventListener('click',function(e){
+          const a=e.target&&e.target.closest?e.target.closest('a'):null;
+          if(!shouldIntercept(a))return;
+          e.preventDefault();
+          document.getElementById('bb-page-overlay').classList.add('bb-show');
+          const href=a.getAttribute('href');
+          setTimeout(function(){window.location.href=href;},140);
+        },true);
+      })();
+    </script>
+
     <!-- Navbar -->
     <nav class="sticky top-0 bg-hijautua text-krem shadow-lg z-50">
       <div class="container mx-auto px-4">
@@ -228,7 +243,6 @@ if (isset($conn) && !$conn->connect_error) {
     </footer>
 
     <script>
-      /* global URL, URLSearchParams */
       // Mobile menu toggle
       const mobileMenuButton = document.getElementById("mobile-menu-button");
       const mobileMenu = document.getElementById("mobile-menu");

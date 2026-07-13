@@ -67,7 +67,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             colors: {
               hijautua: "#3b82f6",
               krem: "#fffff0",
-              birulogo: "#3b82f6",
               emas: "#FBBF24",
             },
           },
@@ -290,41 +289,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
               document.getElementById(targetId).classList.toggle('hidden');
           });
       });
-
-      // Active Navbar Logic
-      document.addEventListener('DOMContentLoaded', function () {
-        const currentPage = window.location.pathname.split('/').pop() || 'index.php';
-        
-        const navLinks = document.querySelectorAll('#desktop-nav .nav-link-custom, #mobile-menu .nav-link-custom');
-        const dropdownItems = document.querySelectorAll('.dropdown-item-custom');
-
-        navLinks.forEach(link => {
-          const linkPage = link.getAttribute('href');
-          if (linkPage === currentPage) {
-            link.classList.add('active', 'text-emas');
-            link.classList.remove('hover:text-emas');
-          }
-        });
-
-        dropdownItems.forEach(item => {
-            const itemPage = item.getAttribute('href');
-            if (itemPage === currentPage) {
-                item.classList.add('active', 'text-emas');
-                item.classList.remove('hover:text-emas');
-                // Highlight parent dropdown toggle
-                const parentGroup = item.closest('.group');
-                if (parentGroup) {
-                    const toggleButton = parentGroup.querySelector('.nav-link-custom');
-                    if (toggleButton) {
-                        toggleButton.classList.add('active', 'text-emas');
-                        toggleButton.classList.remove('hover:text-emas');
-                    }
-                }
-            }
-        });
-      });
-    </script>
-    <script>
     </script>
   </body>
 </html>

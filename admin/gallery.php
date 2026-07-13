@@ -143,7 +143,7 @@ if ($res) $rows = $res->fetch_all(MYSQLI_ASSOC);
     tailwind.config = {
       theme: {
         extend: {
-          colors: { hijautua: "#3b82f6", krem: "#fffff0", emas: "#FBBF24" } // Definisi warna kustom untuk Tailwind CSS
+          colors: { hijautua: "#3b82f6", krem: "#fffff0" } // Definisi warna kustom untuk Tailwind CSS
         }
       }
     };
@@ -154,20 +154,14 @@ if ($res) $rows = $res->fetch_all(MYSQLI_ASSOC);
     body { font-family: 'Poppins', sans-serif; background-color: #f8f9fa; color: #212529; }
     .container-custom { max-width: 1200px; margin-top: 2rem; margin-bottom: 2rem; }
     .card-custom { border-radius: 0.75rem; box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08); border: none; }
-    .card-header-custom { background-color: #3b82f6; color: white; border-top-left-radius: 0.75rem; border-top-right-radius: 0.75rem; padding: 1.5rem; }
-    .form-control, .form-select { border-radius: 0.5rem; padding: 0.75rem 1rem; border: 1px solid #ced4da; }
-    .form-control:focus, .form-select:focus { border-color: #3b82f6; box-shadow: 0 0 0 0.25rem rgba(59, 130, 246, 0.25); }
-    .btn-primary-custom { background-color: #3b82f6; border-color: #3b82f6; border-radius: 0.5rem; padding: 0.75rem 1.5rem; font-weight: 600; transition: all 0.2s ease-in-out; }
-    .btn-primary-custom:hover { background-color: #2563eb; border-color: #2563eb; transform: translateY(-2px); box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1); }
-    .alert-custom { border-radius: 0.5rem; }
+    .form-control { border-radius: 0.5rem; padding: 0.75rem 1rem; border: 1px solid #ced4da; }
+    .form-control:focus { border-color: #3b82f6; box-shadow: 0 0 0 0.25rem rgba(59, 130, 246, 0.25); }
     .text-hijautua { color: #3b82f6 !important; }
     .bg-krem { background-color: #fffff0 !important; }
     .border-hijautua { border-color: #3b82f6 !important; }
     .shadow-lg { box-shadow: 0 1rem 3rem rgba(0,0,0,.175)!important; }
     .hover-shadow-xl:hover { box-shadow: 0 1rem 3rem rgba(0,0,0,.175)!important; }
     .transition { transition: all 0.3s ease-in-out; }
-    .transform { transform: translateY(0); }
-    .hover-translate-y-2:hover { transform: translateY(-0.5rem); }
     .object-contain { object-fit: contain; }
     .object-cover { object-fit: cover; }
     .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -178,10 +172,10 @@ if ($res) $rows = $res->fetch_all(MYSQLI_ASSOC);
   <div class="container container-custom">
     <div class="d-flex justify-content-between align-items-center mb-4">
       <h1 class="h3 mb-0 text-hijautua fw-bold">Kelola Galeri Foto</h1>
-      <div class="d-flex gap-2">
-        <a href="index.php" class="btn btn-sm btn-outline-secondary">Dashboard</a>
-        <a href="gallery.php?action=addform" class="btn btn-sm btn-primary-custom d-inline-flex align-items-center">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-lg me-2" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2Z"/></svg>
+      <div class="d-flex align-items-center space-x-4">
+        <a href="index.php" class="text-gray-600 hover:text-hijautua transition">Dashboard</a>
+        <a href="gallery.php?action=addform" class="bg-hijautua text-white px-4 py-2 rounded shadow hover:bg-blue-700 transition inline-flex items-center">
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
           Tambah Item
         </a>
       </div>
@@ -200,7 +194,7 @@ if ($res) $rows = $res->fetch_all(MYSQLI_ASSOC);
           <h2 class="h5 mb-0"><?php echo $isEdit ? 'Edit Item Galeri' : 'Tambah Item Galeri Baru'; ?></h2>
         </div>
         <div class="card-body p-4 p-md-5">
-        <form method="post" action="?action=<?php echo $isEdit ? 'edit' : 'add'; ?>" enctype="multipart/form-data" class="row g-3">
+        <form method="post" action="?action=<?php echo $isEdit ? 'edit' : 'add'; ?>" enctype="multipart/form-data" class="row g-3" onsubmit="return confirm('Simpan data galeri ini?')">
           <?php if ($isEdit): ?><input type="hidden" name="id" value="<?php echo htmlspecialchars($row['id']); ?>"><?php endif; ?>
           <?php if ($isEdit && !empty($row['thumbnail_path'])): ?><input type="hidden" name="current_thumbnail_path" value="<?php echo htmlspecialchars($row['thumbnail_path']); ?>"><?php endif; ?>
           
@@ -222,8 +216,8 @@ if ($res) $rows = $res->fetch_all(MYSQLI_ASSOC);
           </div>
 
           <div class="col-12 pt-3 border-top">
-            <button type="submit" class="btn btn-primary-custom me-2">Simpan Data</button>
-            <a href="gallery.php" class="btn btn-secondary">Batal</a>
+            <button type="submit" class="bg-hijautua text-white px-6 py-2 rounded hover:bg-blue-700 transition font-bold">Simpan Data</button>
+            <a href="gallery.php" class="ml-2 text-gray-500 hover:underline">Batal</a>
           </div>
         </form>
         </div>
@@ -249,11 +243,11 @@ if ($res) $rows = $res->fetch_all(MYSQLI_ASSOC);
               <p class="text-muted small line-clamp-3"><?php echo htmlspecialchars($r['description']); ?></p>
             </div>
             <div class="card-footer bg-light border-top d-flex justify-content-end gap-2 p-3">
-              <a href="?action=editform&id=<?php echo $r['id']; ?>" class="btn btn-sm btn-outline-primary d-inline-flex align-items-center" title="Edit">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil-square me-1" viewBox="0 0 16 16"><path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"/><path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5v11z"/></svg>
+              <a href="?action=editform&id=<?php echo $r['id']; ?>" class="text-blue-600 hover:text-blue-800 p-2 rounded hover:bg-blue-100" title="Edit">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil-square" viewBox="0 0 16 16"><path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"/><path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5v11z"/></svg>
               </a>
-              <a href="?action=delete&id=<?php echo $r['id']; ?>&csrf=<?php echo generate_csrf_token(); ?>" onclick="return confirm('Hapus item galeri ini?')" class="btn btn-sm btn-outline-danger d-inline-flex align-items-center" title="Hapus">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash me-1" viewBox="0 0 16 16"><path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/><path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/></svg>
+              <a href="?action=delete&id=<?php echo $r['id']; ?>&csrf=<?php echo generate_csrf_token(); ?>" onclick="return confirm('Hapus item galeri ini?')" class="text-red-600 hover:text-red-800 p-2 rounded hover:bg-red-100" title="Hapus">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash" viewBox="0 0 16 16"><path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/><path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/></svg>
               </a>
             </div>
           </div>
@@ -261,7 +255,7 @@ if ($res) $rows = $res->fetch_all(MYSQLI_ASSOC);
         <?php endforeach; ?>
       </div>
       <?php if (empty($rows)): ?>
-        <div class="alert alert-info text-center py-4 mt-4 animate__animated animate__fadeIn" role="alert">
+        <div class="alert alert-info text-center py-4 mt-4" role="alert">
           Belum ada item di galeri. Silakan tambah baru.
         </div>
       <?php endif; ?>

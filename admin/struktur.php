@@ -26,7 +26,7 @@ if ($action === 'add' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt->bind_param('sss', $title, $content, $img);
     
     if ($stmt->execute()) {
-        $success = "Struktur baru berhasil ditambahkan.";
+        $success = "Data ini berhasil diperbaharui.";
     } else {
         $error = "Gagal menyimpan: " . $conn->error;
     }
@@ -40,7 +40,7 @@ if ($action === 'update_desc' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt = $conn->prepare("INSERT INTO site_options (option_name, option_value) VALUES ('pimpinan_description', ?) ON DUPLICATE KEY UPDATE option_value = VALUES(option_value)");
     $stmt->bind_param('s', $desc);
     if ($stmt->execute()) {
-        $success = "Deskripsi pimpinan berhasil diperbarui.";
+        $success = "Data ini berhasil diperbaharui.";
     } else {
         $error = "Gagal memperbarui deskripsi: " . $conn->error;
     }
@@ -122,7 +122,7 @@ if ($res_struktur) $struktur_rows = $res_struktur->fetch_all(MYSQLI_ASSOC);
         <h2 class="text-xl font-bold mb-4 border-b pb-2 text-hijautua">1. Pimpinan Fakultas</h2>
         
         <!-- Form Deskripsi -->
-        <form method="post" action="?action=update_desc" class="mb-6">
+        <form method="post" action="?action=update_desc" class="mb-6" onsubmit="return confirm('Simpan deskripsi ini?')">
             <?php echo csrf_input(); ?>
             <label class="block text-sm font-bold text-gray-700 mb-1">Deskripsi Singkat Pimpinan</label>
             <textarea name="pimpinan_description" rows="2" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-hijautua"><?php echo htmlspecialchars($pimpinan_desc); ?></textarea>
@@ -133,7 +133,6 @@ if ($res_struktur) $struktur_rows = $res_struktur->fetch_all(MYSQLI_ASSOC);
         <h3 class="text-lg font-semibold text-gray-800 mb-4">Jajaran Pimpinan Saat Ini</h3>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <!-- Kartu untuk Dekan -->
-            <!-- Dekan -->
             <div class="bg-gray-50 p-4 rounded-lg border text-center">
                 <?php if ($dekan): ?>
                     <img src="../<?php echo htmlspecialchars($dekan['photo'] ?? 'assets/placeholder.png'); ?>" class="w-24 h-24 mx-auto rounded-full object-cover mb-2 border-2 border-hijautua">
@@ -146,24 +145,21 @@ if ($res_struktur) $struktur_rows = $res_struktur->fetch_all(MYSQLI_ASSOC);
             </div>
 
             <!-- Kartu untuk Kaprodi (diambil dari data dosen) -->
-            <!-- Kaprodi -->
             <?php foreach ($kaprodis as $k): ?>
             <div class="bg-gray-50 p-4 rounded-lg border text-center">
                 <img src="../<?php echo htmlspecialchars($k['photo'] ?? 'assets/placeholder.png'); ?>" class="w-24 h-24 mx-auto rounded-full object-cover mb-2 border-2 border-emas">
                 <h4 class="font-bold"><?php echo htmlspecialchars($k['name']); ?></h4>
                 <p class="text-sm text-gray-600"><?php echo htmlspecialchars($k['title']); ?></p>
+                <a href="dosen.php" class="mt-2 inline-block bg-gray-200 text-gray-700 px-3 py-1 text-xs font-bold rounded hover:bg-gray-300">Kelola Data Dosen</a>
             </div>
             <?php endforeach; ?>
-            <!-- Pesan jika tidak ada data Kaprodi -->
 
             <?php if (empty($kaprodis)): ?>
-                <div class="bg-gray-50 p-4 rounded-lg border text-center flex items-center justify-center">
-                    <p class="text-sm text-gray-500">Data Kaprodi belum diisi di halaman Dosen.</p>
+                <div class="bg-gray-50 p-4 rounded-lg border text-center">
+                    <p class="text-sm text-gray-500 mb-2">Data Kaprodi belum diisi di halaman Dosen.</p>
+                    <a href="dosen.php" class="mt-2 inline-block bg-gray-200 text-gray-700 px-3 py-1 text-xs font-bold rounded hover:bg-gray-300">Kelola Data Dosen</a>
                 </div>
             <?php endif; ?>
-        </div>
-        <div class="text-center mt-4">
-            <a href="dosen.php" class="text-white bg-hijautua hover:bg-blue-700 px-4 py-2 rounded text-sm font-bold">Kelola Data Dosen (untuk Kaprodi)</a>
         </div>
     </div>
 
@@ -175,13 +171,12 @@ if ($res_struktur) $struktur_rows = $res_struktur->fetch_all(MYSQLI_ASSOC);
               <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
               Tambah Bagan
             </a>
-            <!-- Tombol untuk menambah bagan struktur baru -->
         </div>
 
     <?php if ($action === 'addform'): ?>
       <div class="bg-white p-6 rounded-lg shadow-lg max-w-2xl mx-auto">
         <h2 class="text-xl font-bold mb-4 border-b pb-2">Tambah Struktur Organisasi</h2>
-        <form method="post" action="?action=add" enctype="multipart/form-data" class="space-y-4">
+        <form method="post" action="?action=add" enctype="multipart/form-data" class="space-y-4" onsubmit="return confirm('Simpan data struktur ini?')">
           <?php echo csrf_input(); ?>
           <div>
             <label class="block text-sm font-bold text-gray-700 mb-1">Judul Bagian</label>

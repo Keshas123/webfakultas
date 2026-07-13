@@ -26,24 +26,17 @@ function get_db_connection() {
     // Mematikan laporan error internal mysqli agar kita bisa mengendalikan pesan error-nya sendiri
     mysqli_report(MYSQLI_REPORT_OFF);
 
-    // Blok Try-Catch digunakan untuk mencoba koneksi, jika gagal maka akan ditangkap oleh Catch
-    try {
-        // Membuat objek koneksi baru menggunakan MySQLi
-        $conn = new mysqli($servername, $username, $password, $dbname);
-        // Mengecek apakah ada kesalahan saat proses menyambungkan
-        if ($conn->connect_error) {
-            $db_error = $conn->connect_error;
-            // Jika gagal konek, tampilkan pesan bantuan yang mudah dimengerti
-            die("<h1>Koneksi Database Gagal!</h1><p>Pastikan XAMPP (MySQL) aktif dan database <b>'$dbname'</b> sudah dibuat melalui phpMyAdmin.</p><p>Error: " . htmlspecialchars($db_error) . "</p>");
-        }
-    } catch (Exception $e) {
-        // Menangkap error jika server database mati atau nama database salah
-        $db_error = $e->getMessage(); 
-        die("<h1>Koneksi Database Gagal!</h1><p>Pastikan XAMPP (MySQL) aktif dan database <b>'$dbname'</b> sudah dibuat melalui phpMyAdmin.</p><p>Exception: " . htmlspecialchars($db_error) . "</p>");
+    // Membuat objek koneksi baru menggunakan MySQLi
+    $conn = new mysqli($servername, $username, $password, $dbname);
+    // Mengecek apakah ada kesalahan saat proses menyambungkan
+    if ($conn->connect_error) {
+        $db_error = $conn->connect_error;
+        // Jika gagal konek, tampilkan pesan bantuan yang mudah dimengerti
+        die("<h1>Koneksi Database Gagal!</h1><p>Pastikan XAMPP (MySQL) aktif dan database <b>'$dbname'</b> sudah dibuat melalui phpMyAdmin.</p><p>Error: " . htmlspecialchars($db_error) . "</p>");
     }
 
     return $conn;
 }
 
- $conn = get_db_connection();
+$conn = get_db_connection();
 ?>

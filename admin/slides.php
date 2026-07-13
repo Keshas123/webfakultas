@@ -62,7 +62,7 @@ if ($table_exists) {
   <title>Kelola Slide Show - Admin</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = { theme: { extend: { colors: { hijautua: "#3b82f6", krem: "#fffff0", emas: "#FBBF24" } } } };
+    tailwind.config = { theme: { extend: { colors: { hijautua: "#3b82f6", krem: "#fffff0" } } } };
   </script>
 </head>
 <body class="bg-krem min-h-screen p-6 font-sans text-gray-800">

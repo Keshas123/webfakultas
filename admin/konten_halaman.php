@@ -58,7 +58,7 @@ function render_textarea($key, $label, $desc, $options, $rows = 3) {
   <title>Kelola Konten Halaman - Admin</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = { theme: { extend: { colors: { hijautua: "#3b82f6", krem: "#fffff0", emas: "#FBBF24" } } } };
+    tailwind.config = { theme: { extend: { colors: { hijautua: "#3b82f6", krem: "#fffff0" } } } };
   </script>
 </head>
 <body class="bg-krem min-h-screen p-6 font-sans text-gray-800">
@@ -74,7 +74,7 @@ function render_textarea($key, $label, $desc, $options, $rows = 3) {
         </div>
     <?php endif; ?>
 
-    <form method="post" class="space-y-8">
+    <form method="post" class="space-y-8" onsubmit="return confirm('Simpan semua perubahan konten halaman ini?')">
         <?php echo csrf_input(); ?>
 
         <!-- Halaman Pendidikan -->

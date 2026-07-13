@@ -67,14 +67,14 @@ $res = $conn->query('SELECT * FROM staff ORDER BY id DESC');
 if ($res) $rows = $res->fetch_all(MYSQLI_ASSOC);
 ?>
 <!doctype html>
-<html lang="id" class="h-100">
+<html lang="id">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
   <title>Staff - Admin</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = { theme: { extend: { colors: { hijautua: "#3b82f6", krem: "#fffff0", emas: "#FBBF24" } } } };
+    tailwind.config = { theme: { extend: { colors: { hijautua: "#3b82f6", krem: "#fffff0" } } } };
   </script>
 </head>
 <body class="bg-krem min-h-screen p-6 font-sans text-gray-800">
@@ -101,10 +101,11 @@ if ($res) $rows = $res->fetch_all(MYSQLI_ASSOC);
             exit;
         }
       }
+      $confirmMsg = $isEdit ? 'Simpan perubahan data staff ini?' : 'Tambah data staff baru ini?';
     ?>
       <div class="bg-white p-6 rounded-lg shadow-lg max-w-2xl mx-auto">
         <h2 class="text-xl font-bold mb-4 border-b pb-2"><?php echo $isEdit ? 'Edit Data Staff' : 'Tambah Staff Baru'; ?></h2>
-        <form method="post" action="?action=<?php echo $isEdit ? 'edit' : 'add'; ?>" enctype="multipart/form-data" class="space-y-4">
+        <form method="post" action="?action=<?php echo $isEdit ? 'edit' : 'add'; ?>" enctype="multipart/form-data" class="space-y-4" onsubmit="return confirm('<?php echo $confirmMsg; ?>')">
           <?php if ($isEdit): ?><input type="hidden" name="id" value="<?php echo htmlspecialchars($row['id']); ?>"><?php endif; ?>
           <div><label class="block text-sm font-bold text-gray-700 mb-1">Nama Lengkap</label><input name="name" value="<?php echo htmlspecialchars($row['name'] ?? ''); ?>" required class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-hijautua"></div>
           <div><label class="block text-sm font-bold text-gray-700 mb-1">Posisi/Role</label><input name="role" value="<?php echo htmlspecialchars($row['role'] ?? ''); ?>" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-hijautua"></div>
@@ -112,7 +113,16 @@ if ($res) $rows = $res->fetch_all(MYSQLI_ASSOC);
           <div><label class="block text-sm font-bold text-gray-700 mb-1">Email</label><input name="email" value="<?php echo htmlspecialchars($row['email'] ?? ''); ?>" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-hijautua" placeholder="contoh@unfari.ac.id"></div>
           <div><label class="block text-sm font-bold text-gray-700 mb-1">Link LinkedIn</label><input name="linkedin" value="<?php echo htmlspecialchars($row['linkedin'] ?? ''); ?>" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-hijautua" placeholder="https://linkedin.com/in/..."></div>
           <div><label class="block text-sm font-bold text-gray-700 mb-1">Link Instagram</label><input name="instagram" value="<?php echo htmlspecialchars($row['instagram'] ?? ''); ?>" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-hijautua" placeholder="https://instagram.com/..."></div>
-          <div><label class="block text-sm font-bold text-gray-700 mb-1">Foto <?php echo $isEdit ? '(Biarkan kosong jika tidak diganti)' : ''; ?></label><input type="file" name="photo" accept="image/*" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"></div>
+          <div>
+            <label class="block text-sm font-bold text-gray-700 mb-1">Foto <?php echo $isEdit ? '(Biarkan kosong jika tidak diganti)' : ''; ?></label>
+            <?php if ($isEdit && !empty($row['photo'])): ?>
+              <div class="flex items-center mb-2">
+                <img src="../<?php echo htmlspecialchars($row['photo']); ?>" alt="Foto saat ini" class="w-16 h-16 rounded-full object-cover border-2 border-hijautua mr-3">
+                <span class="text-xs text-gray-500">Foto saat ini tersimpan. Pilih file baru hanya jika ingin menggantinya.</span>
+              </div>
+            <?php endif; ?>
+            <input type="file" name="photo" accept="image/*" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+          </div>
           <div class="pt-4"><button type="submit" class="bg-hijautua text-white px-6 py-2 rounded hover:bg-blue-700 transition font-bold">Simpan</button><a href="staff.php" class="ml-2 text-gray-500 hover:underline">Batal</a></div>
         </form>
       </div>

@@ -108,14 +108,14 @@ $res = $conn->query('SELECT * FROM downloads ORDER BY created_at DESC');
 if ($res) $rows = $res->fetch_all(MYSQLI_ASSOC);
 ?>
 <!doctype html>
-<html lang="id" class="h-100">
+<html lang="id">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
   <title>Kelola Unduhan - Admin</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = { theme: { extend: { colors: { hijautua: "#3b82f6", krem: "#fffff0", emas: "#FBBF24" } } } };
+    tailwind.config = { theme: { extend: { colors: { hijautua: "#3b82f6", krem: "#fffff0" } } } };
   </script>
 </head>
 <body class="bg-krem min-h-screen p-6 font-sans text-gray-800">
@@ -138,10 +138,11 @@ if ($res) $rows = $res->fetch_all(MYSQLI_ASSOC);
         $id = (int)($_GET['id'] ?? 0);
         $stmt = $conn->prepare('SELECT * FROM downloads WHERE id=?'); $stmt->bind_param('i',$id); $stmt->execute(); $row=$stmt->get_result()->fetch_assoc();
       }
+      $confirmMsg = $isEdit ? 'Simpan perubahan file unduhan ini?' : 'Tambah file unduhan baru ini?';
       ?>
       <div class="bg-white p-6 rounded-lg shadow-lg max-w-2xl mx-auto">
         <h2 class="text-xl font-bold mb-4 border-b pb-2"><?php echo $isEdit ? 'Edit File Unduhan' : 'Tambah File Unduhan Baru'; ?></h2>
-        <form method="post" action="?action=<?php echo $isEdit ? 'edit' : 'add'; ?>" enctype="multipart/form-data" class="space-y-4">
+        <form method="post" action="?action=<?php echo $isEdit ? 'edit' : 'add'; ?>" enctype="multipart/form-data" class="space-y-4" onsubmit="return confirm('<?php echo $confirmMsg; ?>')">
           <?php if ($isEdit): ?><input type="hidden" name="id" value="<?php echo htmlspecialchars($row['id']); ?>"><?php endif; ?>
           <?php if ($isEdit && !empty($row['file_path'])): ?><input type="hidden" name="current_file_path" value="<?php echo htmlspecialchars($row['file_path']); ?>"><?php endif; ?>
           

@@ -51,6 +51,10 @@ $messages = $res->fetch_all(MYSQLI_ASSOC);
         <div class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-4 rounded"><?php echo $success; ?></div>
     <?php endif; ?>
 
+    <?php if ($error): ?>
+        <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-4 rounded"><?php echo $error; ?></div>
+    <?php endif; ?>
+
     <div class="bg-white rounded-lg shadow-lg overflow-hidden">
       <table class="w-full text-left border-collapse">
         <thead class="bg-hijautua text-white">

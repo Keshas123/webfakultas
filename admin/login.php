@@ -29,10 +29,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 header('Location: index.php');
                 exit;
             } else {
-                $errors[] = 'Kredensial salah.';
+                $errors[] = 'Password salah.';
             }
         } else {
-            $errors[] = 'Kredensial salah.';
+            $errors[] = 'Password salah.';
         }
     }
 }
@@ -46,16 +46,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <title>Login Admin - FTI</title>
   <style>
     :root {
-      /* --- BAGIAN WARNA --- */
-      --primary: #3b82f6;  /* Warna Biru Utama (Tombol & Judul) */
-      --bg-krem: #fffff0; /* Warna Background Halaman */
-      --emas: #FBBF24;    /* Warna Kuning/Emas untuk aksen */
+      
+      --primary: #3b82f6;  
+      --bg-krem: #fffff0; 
+      --emas: #FBBF24;    
       --text: #333;
     }
     body {
-      font-family: 'Poppins', sans-serif;
-      background-color: var(--bg-krem);
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-krem);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -88,7 +87,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     .footer-links a:hover { text-decoration: underline; }
     .form-control-icon-right { padding-right: 2.5rem; }
   </style>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
   <div class="login-container">

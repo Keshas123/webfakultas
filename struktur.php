@@ -21,7 +21,6 @@ if (isset($conn) && !$conn->connect_error) {
 
     // 4. Ambil Deskripsi Pimpinan
     $res_desc = $conn->query("SELECT option_value FROM site_options WHERE option_name = 'pimpinan_description'");
-    $pimpinan_desc = '';
     if ($res_desc) {
         $row_desc = $res_desc->fetch_assoc();
         $pimpinan_desc = $row_desc['option_value'] ?? '';
@@ -42,91 +41,6 @@ if (isset($conn) && !$conn->connect_error) {
   </script>
   <style>
     body { font-family: 'Poppins', sans-serif; }
-    
-    /* Custom Navbar Styling */
-    .custom-navbar {
-        background-color: #3b82f6; /* hijautua */
-        padding: 0.5rem 0; /* Tinggi lebih proporsional */
-        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        box-shadow: 0 2px 15px rgba(0,0,0,0.1); /* Shadow tipis modern */
-    }
-    
-    /* Logo & Brand Alignment */
-    .navbar-brand-custom {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 0;
-    }
-    .brand-text-custom { line-height: 1.2; }
-    .brand-text-custom span { font-size: 1rem; letter-spacing: 0.3px; }
-    .brand-text-custom small { font-size: 0.75rem; display: block; }
-
-    /* Nav Link Spacing & Hover */
-    .nav-link-custom {
-        color: rgba(255, 255, 240, 0.9); /* Krem transparan */
-        font-weight: 500;
-        font-size: 0.88rem;
-        padding: 0.5rem 0.8rem; /* Jarak antar menu lebih rapi */
-        transition: all 0.25s ease;
-        position: relative;
-        display: flex; /* For dropdown arrow alignment */
-        align-items: center;
-    }
-    
-    .nav-link-custom:hover, .nav-link-custom.active {
-        color: #fbbf24; /* Warna emas */
-    }
-
-    /* Hover Underline Effect */
-    .nav-link-custom::after {
-        content: '';
-        position: absolute;
-        width: 0;
-        height: 2px;
-        bottom: 2px;
-        left: 50%;
-        background-color: #fbbf24;
-        transition: all 0.3s ease;
-        transform: translateX(-50%);
-    }
-    .nav-link-custom:hover::after, .nav-link-custom.active::after { width: 60%; }
-
-    /* Dropdown Modern & Smooth (Tailwind based) */
-    .dropdown-menu-custom {
-        border: none;
-        box-shadow: 0 10px 40px rgba(0,0,0,0.15);
-        border-top: 3px solid #fbbf24;
-        border-radius: 8px;
-        margin-top: 10px;
-        padding: 0.5rem 0;
-        animation: navSlideIn 0.3s ease-out;
-        background-color: #3b82f6; /* hijautua */
-    }
-    .dropdown-item-custom {
-        padding: 0.7rem 1.5rem;
-        font-size: 0.85rem;
-        font-weight: 400;
-        color: #fffff0; /* krem */
-        transition: all 0.2s ease;
-        display: block;
-    }
-    .dropdown-item-custom:hover {
-        background-color: rgba(255, 255, 240, 0.1); /* krem sedikit transparan */
-        color: #fbbf24;
-        padding-left: 1.8rem;
-    }
-
-    /* Mobile Toggler */
-    .navbar-toggler-icon-custom { 
-        filter: brightness(0) invert(1); /* Ikon putih bersih */
-    }
-
-    /* Animation for dropdown */
-    @keyframes navSlideIn {
-        from { opacity: 0; transform: translateY(10px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
   </style>
 </head>
 <body class="bg-[#fffff0]">
@@ -350,41 +264,6 @@ if (isset($conn) && !$conn->connect_error) {
               document.getElementById(targetId).classList.toggle('hidden');
           });
       });
-
-      // Active Navbar Logic
-      document.addEventListener('DOMContentLoaded', function () {
-        const currentPage = window.location.pathname.split('/').pop() || 'index.php';
-        
-        const navLinks = document.querySelectorAll('#desktop-nav .nav-link-custom, #mobile-menu .nav-link-custom');
-        const dropdownItems = document.querySelectorAll('.dropdown-item-custom');
-
-        navLinks.forEach(link => {
-          const linkPage = link.getAttribute('href');
-          if (linkPage === currentPage) {
-            link.classList.add('active', 'text-emas');
-            link.classList.remove('hover:text-emas');
-          }
-        });
-
-        dropdownItems.forEach(item => {
-            const itemPage = item.getAttribute('href');
-            if (itemPage === currentPage) {
-                item.classList.add('active', 'text-emas');
-                item.classList.remove('hover:text-emas');
-                // Highlight parent dropdown toggle
-                const parentGroup = item.closest('.group');
-                if (parentGroup) {
-                    const toggleButton = parentGroup.querySelector('.nav-link-custom');
-                    if (toggleButton) {
-                        toggleButton.classList.add('active', 'text-emas');
-                        toggleButton.classList.remove('hover:text-emas');
-                    }
-                }
-            }
-        });
-      });
-    </script>
-    <script>
     </script>
 </body>
 </html>

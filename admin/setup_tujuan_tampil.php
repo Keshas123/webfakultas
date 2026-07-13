@@ -62,11 +62,11 @@ foreach ($tables_to_update as $table) {
                 echo "<li style='color: blue;'>ℹ️ Data dari '$old_col_name' telah dimigrasikan ke '$new_col_name'.</li>";
             } else {
                 // Jika tidak ada kolom lama, set semua data yang ada ke 'beranda' (1) secara default
-                $conn->query("UPDATE $table SET $new_col = 1");
+                $conn->query("UPDATE $table SET $new_col_name = 1");
                 echo "<li style='color: orange;'>🔄 Semua data di tabel '$table' telah diatur ke 'beranda' (1) secara default.</li>";
             }
         } else {
-            echo "<li style='color: red;'>❌ Gagal menambahkan kolom '$new_col' ke tabel '$table': " . $conn->error . "</li>";
+            echo "<li style='color: red;'>❌ Gagal menambahkan kolom '$new_col_name' ke tabel '$table': " . $conn->error . "</li>";
         }
     } else {
         echo "<li style='color: blue;'>ℹ️ Kolom <strong>$new_col_name</strong> sudah ada di tabel <strong>$table</strong>.</li>";

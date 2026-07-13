@@ -25,6 +25,8 @@ foreach ($downloads as $download) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Unduhan - Fakultas Teknologi Informasi</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -33,15 +35,44 @@ foreach ($downloads as $download) {
             colors: {
               hijautua: "#3b82f6",
               krem: "#fffff0",
-              birulogo: "#3b82f6",
               emas: "#FBBF24",
             },
           },
         },
       };
     </script>
+    <style>
+      body { font-family: 'Poppins', sans-serif; }
+    </style>
   </head>
   <body class="bg-[#fffff0]">
+
+    <!-- BB Nav fade transition -->
+    <style>
+      #bb-page-overlay{pointer-events:none;position:fixed;inset:0;z-index:9999;background:rgba(59,130,246,0.25);opacity:0;transition:opacity .14s ease;}
+      #bb-page-overlay.bb-show{opacity:1;}
+    </style>
+    <div id="bb-page-overlay"></div>
+    <script>
+      (function(){
+        function shouldIntercept(el){
+          if(!el||!el.closest)return false;
+          if(!el.closest('nav'))return false;
+          if(el.tagName==='BUTTON')return false;
+          const href=el.getAttribute('href')||'';
+          return !!href && !href.startsWith('#') && !href.startsWith('javascript:');
+        }
+        document.addEventListener('click',function(e){
+          const a=e.target&&e.target.closest?e.target.closest('a'):null;
+          if(!shouldIntercept(a))return;
+          e.preventDefault();
+          document.getElementById('bb-page-overlay').classList.add('bb-show');
+          const href=a.getAttribute('href');
+          setTimeout(function(){window.location.href=href;},140);
+        },true);
+      })();
+    </script>
+
     <!-- Navbar -->
     <nav class="sticky top-0 bg-hijautua text-krem shadow-lg z-50">
       <div class="container mx-auto px-4">

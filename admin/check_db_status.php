@@ -15,12 +15,17 @@ if (!isset($conn) || $conn->connect_error) {
     exit;
 }
 
+// Kolom yang dicek selalu sama di setiap iterasi, jadi cukup di-escape sekali
+$safe_col = $conn->real_escape_string($col);
+
 echo "<ul>";
 foreach ($tables as $table) {
     echo "<li><strong>Tabel: " . htmlspecialchars($table) . "</strong></li>";
 
+    $safe_table = $conn->real_escape_string($table);
+
     // Cek keberadaan kolom tujuan_tampil
-    $check_col_query = "SHOW COLUMNS FROM " . $conn->real_escape_string($table) . " LIKE '" . $conn->real_escape_string($col) . "'";
+    $check_col_query = "SHOW COLUMNS FROM {$safe_table} LIKE '{$safe_col}'";
     $check_col_res = $conn->query($check_col_query);
 
     if ($check_col_res === false) {
@@ -38,20 +43,20 @@ foreach ($tables as $table) {
     }
 
     // Hitung total data
-    $total_query = "SELECT COUNT(*) as total FROM " . $conn->real_escape_string($table);
+    $total_query = "SELECT COUNT(*) as total FROM {$safe_table}";
     $total_res = $conn->query($total_query);
     $total_count = $total_res ? $total_res->fetch_assoc()['total'] : 0;
     echo "<p>Total data di tabel '$table': <strong>" . $total_count . "</strong></p>";
 
     // Hitung data yang tujuan_tampil='beranda'
-    $beranda_query = "SELECT COUNT(*) as beranda_count FROM " . $conn->real_escape_string($table) . " WHERE " . $conn->real_escape_string($col) . " = 'beranda'";
+    $beranda_query = "SELECT COUNT(*) as beranda_count FROM {$safe_table} WHERE {$safe_col} = 'beranda'";
     $beranda_res = $conn->query($beranda_query);
     $beranda_count = $beranda_res ? $beranda_res->fetch_assoc()['beranda_count'] : 0;
     echo "<p>Data dengan '$col' = 'beranda': <strong>" . $beranda_count . "</strong></p>";
 
     // Tampilkan 3 data terbaru beserta nilai tujuan_tampil
     echo "<p>3 data terbaru:</p>";
-    $latest_query = "SELECT id, title, " . $conn->real_escape_string($col) . " FROM " . $conn->real_escape_string($table) . " ORDER BY date DESC LIMIT 3";
+    $latest_query = "SELECT id, title, {$safe_col} FROM {$safe_table} ORDER BY date DESC LIMIT 3";
     $latest_res = $conn->query($latest_query);
     if ($latest_res && $latest_res->num_rows > 0) {
         while ($row = $latest_res->fetch_assoc()) {

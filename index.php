@@ -2,7 +2,6 @@
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
 include 'config.php';
-
 $db_available = false;
 $db_error_message = '';
 $site_options = [
@@ -13,13 +12,11 @@ $site_options = [
     'contact_tiktok' => '',
     'contact_map_embed' => ''
 ];
-
 if (isset($conn) && !$conn->connect_error) {
     $db_available = true;
 } else {
     $db_error_message = isset($conn->connect_error) ? $conn->connect_error : 'Koneksi database tidak tersedia';
 }
-
 if ($db_available) {
     $res_options = $conn->query("SELECT option_name, option_value FROM site_options WHERE option_name IN ('contact_address', 'contact_email', 'contact_phone', 'contact_instagram', 'contact_tiktok', 'contact_map_embed')");
     if ($res_options) {
@@ -56,92 +53,6 @@ if ($db_available) {
     </script>
     <style>
       body { font-family: 'Poppins', sans-serif; }
-      
-      /* Custom Navbar Styling */
-      .custom-navbar {
-          background-color: #3b82f6; /* hijautua */
-          padding: 0.5rem 0; /* Tinggi lebih proporsional */
-          transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-          box-shadow: 0 2px 15px rgba(0,0,0,0.1); /* Shadow tipis modern */
-      }
-      
-      /* Logo & Brand Alignment */
-      .navbar-brand-custom {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          padding: 0;
-      }
-      .brand-text-custom { line-height: 1.2; }
-      .brand-text-custom span { font-size: 1rem; letter-spacing: 0.3px; }
-      .brand-text-custom small { font-size: 0.75rem; display: block; }
-
-      /* Nav Link Spacing & Hover */
-      .nav-link-custom {
-          color: rgba(255, 255, 240, 0.9); /* Krem transparan */
-          font-weight: 500;
-          font-size: 0.88rem;
-          padding: 0.5rem 0.8rem; /* Jarak antar menu lebih rapi */
-          transition: all 0.25s ease;
-          position: relative;
-          display: flex; /* For dropdown arrow alignment */
-          align-items: center;
-      }
-      
-      .nav-link-custom:hover, .nav-link-custom.active {
-          color: #fbbf24; /* Warna emas */
-      }
-
-      /* Hover Underline Effect */
-      .nav-link-custom::after {
-          content: '';
-          position: absolute;
-          width: 0;
-          height: 2px;
-          bottom: 2px;
-          left: 50%;
-          background-color: #fbbf24;
-          transition: all 0.3s ease;
-          transform: translateX(-50%);
-      }
-      .nav-link-custom:hover::after, .nav-link-custom.active::after { width: 60%; }
-
-      /* Dropdown Modern & Smooth (Tailwind based) */
-      .dropdown-menu-custom {
-          border: none;
-          box-shadow: 0 10px 40px rgba(0,0,0,0.15);
-          border-top: 3px solid #fbbf24;
-          border-radius: 8px;
-          margin-top: 10px;
-          padding: 0.5rem 0;
-          animation: navSlideIn 0.3s ease-out;
-          background-color: #3b82f6; /* hijautua */
-      }
-      .dropdown-item-custom {
-          padding: 0.7rem 1.5rem;
-          font-size: 0.85rem;
-          font-weight: 400;
-          color: #fffff0; /* krem */
-          transition: all 0.2s ease;
-          display: block;
-      }
-      .dropdown-item-custom:hover {
-          background-color: rgba(255, 255, 240, 0.1); /* krem sedikit transparan */
-          color: #fbbf24;
-          padding-left: 1.8rem;
-      }
-
-      /* Mobile Toggler */
-      .navbar-toggler-icon-custom { 
-          filter: brightness(0) invert(1); /* Ikon putih bersih */
-      }
-
-      /* Animation for dropdown */
-      @keyframes navSlideIn {
-          from { opacity: 0; transform: translateY(10px); }
-          to { opacity: 1; transform: translateY(0); }
-      }
-
       /* Hide scrollbar for Chrome, Safari and Opera */
       .scrollbar-hide {
           -ms-overflow-style: none; /* IE and Edge */
@@ -163,12 +74,12 @@ if ($db_available) {
              alt="Logo Fakultas Teknologi Informasi"
              class="h-10 w-10 rounded-full border-2 border-emas bg-krem"
            />
-           <div class="flex flex-col"> 
+           <div class="flex flex-col">
              <a href="index.php" class="text-lg md:text-xl font-bold text-white leading-none">Fakultas Teknologi Informasi</a>
-             <span class="text-sm text-white">Universitas Al-Ghifari</span> 
+             <span class="text-sm text-white leading-none">Universitas Al-Ghifari</span>
            </div>
          </div>
-         <div class="hidden md:flex space-x-8"> 
+         <div class="hidden md:flex space-x-8">
            <a href="index.php" class="hover:text-emas transition duration-300">Beranda</a>
            <div class="relative group">
              <button class="hover:text-emas transition duration-300 flex items-center focus:outline-none">
@@ -239,7 +150,6 @@ if ($db_available) {
        </div>
      </div>
    </nav>
-
     <!-- Hero Section -->
     <div id="hero-section" class="relative text-krem py-40 md:py-60 overflow-hidden">
       <!-- Slideshow Container -->
@@ -259,22 +169,19 @@ if ($db_available) {
         }
         ?>
       </div>
-
       <!-- Overlay -->
       <div class="absolute inset-0 bg-black opacity-50"></div>
-
       <!-- Content -->
       <div class="container mx-auto px-4 text-center relative z-10 h-full flex flex-col justify-center items-center">
         <h1 class="text-3xl md:text-5xl font-bold mb-4 text-[#fffff0]">Selamat Datang di Fakultas Teknologi Informasi</h1>
         <p class="text-xl mb-8 text-[#fffff0]">Mencetak Generasi Unggul di Bidang Teknologi dan Informasi</p>
       </div>
     </div>
-
     <!-- Sambutan Dekan (dynamic) -->
     <div class="container mx-auto px-4 py-16">
         <div class="bg-[#dbeafe] rounded-lg shadow-lg p-6 relative overflow-hidden">
           <!-- Latar belakang batik. Ganti 'assets/batik-baru.jpg' dengan path gambar Anda. -->
-          <div class="absolute inset-0" style="background-image: url('assets/batik-baru.jpg'); background-size: cover; opacity: 0.1;"></div> 
+          <div class="absolute inset-0" style="background-image: url('assets/batik-baru.jpg'); background-size: cover; opacity: 0.1;"></div>
           <div class="relative z-10">
           <h2 class="text-2xl font-bold text-center mb-6 text-[#3b82f6]">Sambutan Dekan</h2> <!-- Judul Sambutan -->
           <?php
@@ -306,7 +213,6 @@ if ($db_available) {
           </div>
         </div>
       </div>
-
     <!-- Berita dan Kegiatan Section -->
     <div id="berita-kegiatan" class="py-16 relative overflow-hidden">
       <div class="container mx-auto px-4 relative">
@@ -324,13 +230,12 @@ if ($db_available) {
                   if ($db_available) {
                     $sql_berita = "SELECT id, title, description, imageUrl, date, views FROM berita WHERE tujuan_tampil = 'beranda' ORDER BY date DESC LIMIT 1"; // Mengambil 1 berita terbaru untuk beranda
                     $result_berita = $conn->query($sql_berita);
- 
                     if ($result_berita && $result_berita->num_rows > 0) {
                       while($row = $result_berita->fetch_assoc()) {
                         echo '<a href="berita-detail.php?id=' . $row["id"] . '" class="flex w-[240px] transition-transform duration-300 hover:scale-105 active:scale-95">';
                         echo '  <div class="bg-[#fffff0] p-4 rounded-lg shadow-lg text-center flex flex-col h-full w-full">';
                         echo '    <img src="' . htmlspecialchars($row["imageUrl"]) . '" alt="' . htmlspecialchars($row["title"]) . '" class="w-full h-64 mx-auto rounded-lg object-contain bg-gray-50 mb-4 border-2 border-hijautua">';
-                        echo '    <div class="flex-grow flex flex-col justify-start">'; 
+                        echo '    <div class="flex-grow flex flex-col justify-start">';
                         echo '      <h3 class="text-base font-bold mb-2 text-[#3b82f6]">' . htmlspecialchars($row["title"]) . '</h3>';
                         echo '      <p class="text-xs text-gray-600 mb-3 line-clamp-3">' . htmlspecialchars($row["description"]) . '</p>';
                         echo '    </div>';
@@ -349,7 +254,6 @@ if ($db_available) {
               </div>
             </div>
           </div>
-
           <!-- Kegiatan Section -->
           <div class="bg-[#dbeafe] rounded-xl shadow-lg p-8 relative overflow-hidden">
             <!-- Latar belakang batik. Ganti 'assets/batik-baru.jpg' dengan path gambar Anda. -->
@@ -363,13 +267,12 @@ if ($db_available) {
                   if ($db_available) {
                     $sql_kegiatan = "SELECT id, title, description, imageUrl, date, views FROM kegiatan WHERE tujuan_tampil = 'beranda' ORDER BY date DESC LIMIT 3"; // Ambil 3 kegiatan terbaru untuk beranda
                     $result_kegiatan = $conn->query($sql_kegiatan);
-
                     if ($result_kegiatan && $result_kegiatan->num_rows > 0) {
                       while($row = $result_kegiatan->fetch_assoc()) {
                         echo '<a href="kegiatan-detail.php?id=' . $row["id"] . '" class="flex w-[240px] flex-shrink-0 transition-transform duration-300 hover:scale-105 active:scale-95">';
                         echo '  <div class="bg-[#fffff0] p-4 rounded-lg shadow-lg text-center flex flex-col h-full w-full">';
                         echo '    <img src="' . htmlspecialchars($row["imageUrl"]) . '" alt="' . htmlspecialchars($row["title"]) . '" class="w-full h-64 mx-auto rounded-lg object-contain bg-gray-50 mb-4 border-2 border-hijautua">';
-                        echo '    <div class="flex-grow flex flex-col justify-start">'; 
+                        echo '    <div class="flex-grow flex flex-col justify-start">';
                         echo '      <h3 class="text-base font-bold mb-2 text-[#3b82f6]">' . htmlspecialchars($row["title"]) . '</h3>';
                         echo '      <p class="text-xs text-gray-600 mb-3 line-clamp-3">' . htmlspecialchars($row["description"]) . '</p>';
                         echo '    </div>';
@@ -391,7 +294,6 @@ if ($db_available) {
         </div>
       </div>
     </div>
-
     <!-- Program Highlights -->
     <div class="container mx-auto px-4 py-16">
       <h2 class="text-3xl font-bold text-center mb-12 text-[#3b82f6]">Link Layanan Digital</h2>
@@ -400,7 +302,7 @@ if ($db_available) {
         <a href="https://pmb.unfari.ac.id/" class="block hover:scale-105 transition-transform duration-300">
           <div class="bg-[#dbeafe] p-6 rounded-lg shadow-lg h-full relative overflow-hidden">
             <!-- Latar belakang batik. Ganti 'assets/batik-baru.jpg' dengan path gambar Anda. -->
-            <div class="absolute inset-0" style="background-image: url('assets/batik-baru.jpg'); background-size: cover; opacity: 0.1;"></div> 
+            <div class="absolute inset-0" style="background-image: url('assets/batik-baru.jpg'); background-size: cover; opacity: 0.1;"></div>
             <div class="relative z-10">
             <div class="text-[#3b82f6] text-4xl mb-4">📝</div>
             <h3 class="text-xl font-bold mb-2 text-[#3b82f6]">Pendaftaran Mahasiswa Baru</h3>
@@ -414,7 +316,7 @@ if ($db_available) {
         <a href="https://mhs.unfari.ac.id/login" class="block hover:scale-105 transition-transform duration-300">
           <div class="bg-[#dbeafe] p-6 rounded-lg shadow-lg h-full relative overflow-hidden">
             <!-- Latar belakang batik. Ganti 'assets/batik-baru.jpg' dengan path gambar Anda. -->
-            <div class="absolute inset-0" style="background-image: url('assets/batik-baru.jpg'); background-size: cover; opacity: 0.1;"></div> 
+            <div class="absolute inset-0" style="background-image: url('assets/batik-baru.jpg'); background-size: cover; opacity: 0.1;"></div>
             <div class="relative z-10">
             <div class="text-[#3b82f6] text-4xl mb-4">💻</div>
             <h3 class="text-xl font-bold mb-2 text-[#3b82f6]">Portal E-Learning Mahasiswa</h3>
@@ -428,7 +330,7 @@ if ($db_available) {
         <a href="https://docs.google.com/forms/d/e/1FAIpQLSdE-Zui4sGELZRAEFJW8IAZvJDbZasbCdhqq4eD3rHLuKIoZw/viewform" class="block hover:scale-105 transition-transform duration-300">
           <div class="bg-[#dbeafe] p-6 rounded-lg shadow-lg h-full relative overflow-hidden">
             <!-- Latar belakang batik. Ganti 'assets/batik-baru.jpg' dengan path gambar Anda. -->
-            <div class="absolute inset-0" style="background-image: url('assets/batik-baru.jpg'); background-size: cover; opacity: 0.1;"></div> 
+            <div class="absolute inset-0" style="background-image: url('assets/batik-baru.jpg'); background-size: cover; opacity: 0.1;"></div>
             <div class="relative z-10">
             <div class="text-[#3b82f6] text-4xl mb-4">📄</div>
             <h3 class="text-xl font-bold mb-2 text-[#3b82f6]">Pengajuan Skripsi Online</h3>
@@ -442,7 +344,7 @@ if ($db_available) {
         <a href="https://kknunfari.com/2025/" class="block hover:scale-105 transition-transform duration-300">
           <div class="bg-[#dbeafe] p-6 rounded-lg shadow-lg h-full relative overflow-hidden">
             <!-- Latar belakang batik. Ganti 'assets/batik-baru.jpg' dengan path gambar Anda. -->
-            <div class="absolute inset-0" style="background-image: url('assets/batik-baru.jpg'); background-size: cover; opacity: 0.1;"></div> 
+            <div class="absolute inset-0" style="background-image: url('assets/batik-baru.jpg'); background-size: cover; opacity: 0.1;"></div>
             <div class="relative z-10">
             <div class="text-[#3b82f6] text-4xl mb-4">🏘️</div>
             <h3 class="text-xl font-bold mb-2 text-[#3b82f6]">Kegiatan KKN</h3>
@@ -454,46 +356,40 @@ if ($db_available) {
         </a>
       </div>
     </div>
+<?php include 'footer.php'; ?>
+    <!-- BB Nav consistency + fade transition (fade masuk & keluar, cepat) -->
+    <style>
+      #bb-page-overlay{pointer-events:none;position:fixed;inset:0;z-index:9999;background:rgba(59,130,246,0.25);opacity:1;transition:opacity .14s ease;}
+      #bb-page-overlay.bb-hide{opacity:0;}
+    </style>
+    <div id="bb-page-overlay"></div>
+    <script>
+      (function(){
+        // Fade-in saat halaman ini baru dimuat
+        window.addEventListener('DOMContentLoaded', function(){
+          document.getElementById('bb-page-overlay').classList.add('bb-hide');
+        });
 
-    <?php include 'footer.php'; ?>
-
-<script>
-  // Active Navbar Logic
-  document.addEventListener('DOMContentLoaded', function () {
-    const currentPage = window.location.pathname.split('/').pop() || 'index.php';
-    
-    const navLinks = document.querySelectorAll('#desktop-nav .nav-link-custom, #mobile-menu .nav-link-custom');
-    const dropdownItems = document.querySelectorAll('.dropdown-item-custom');
-
-    const tentangPages = ['tentang.php', 'struktur.php', 'sumberdaya.php'];
-    const programPages = ['sistem-informasi.php', 'teknik-informatika.php'];
-    const informasiPages = ['berita.php', 'kegiatan.php'];
-
-    navLinks.forEach(link => {
-      const linkPage = link.getAttribute('href');
-      if (linkPage === currentPage) {
-        link.classList.add('active', 'text-emas');
-        link.classList.remove('hover:text-emas');
-      }
-    });
-
-    dropdownItems.forEach(item => {
-        const itemPage = item.getAttribute('href');
-        if (itemPage === currentPage) {
-            item.classList.add('active', 'text-emas');
-            item.classList.remove('hover:text-emas');
-            // Highlight parent dropdown toggle
-            const parentGroup = item.closest('.group');
-            if (parentGroup) {
-                const toggleButton = parentGroup.querySelector('.nav-link-custom');
-                if (toggleButton) {
-                    toggleButton.classList.add('active', 'text-emas');
-                    toggleButton.classList.remove('hover:text-emas');
-                }
-            }
+        function shouldIntercept(el){
+          if(!el||!el.closest)return false;
+          if(el.tagName==='BUTTON')return false;
+          const href=el.getAttribute('href')||'';
+          if(!href||href.startsWith('#')||href.startsWith('javascript:')||href.startsWith('mailto:')||href.startsWith('tel:'))return false;
+          if(el.getAttribute('target')==='_blank')return false;
+          return true;
         }
-    });
-
+        document.addEventListener('click',function(e){
+          const a=e.target&&e.target.closest?e.target.closest('a'):null;
+          if(!shouldIntercept(a))return;
+          e.preventDefault();
+          document.getElementById('bb-page-overlay').classList.remove('bb-hide');
+          const href=a.getAttribute('href');
+          setTimeout(function(){window.location.href=href;},140);
+        },true);
+      })();
+    </script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
     // Mobile menu toggle
     const mobileMenuButton = document.getElementById("mobile-menu-button");
     const mobileMenu = document.getElementById("mobile-menu");
@@ -502,7 +398,6 @@ if ($db_available) {
         mobileMenu.classList.toggle("hidden");
       });
     }
-
     // Mobile submenu toggles
     document.querySelectorAll('#mobile-menu button[onclick*="mobile-submenu"]').forEach(button => {
         button.addEventListener('click', function() {
@@ -511,22 +406,17 @@ if ($db_available) {
         });
     });
   });
-  // --- END: Navbar Logic ---
-
   // Memuat konten saat halaman siap
   document.addEventListener('DOMContentLoaded', () => {
     // Hero Slideshow
     const slides = document.querySelectorAll('#hero-section .hero-slide');
     if (slides.length > 1) {
       let currentSlide = 0;
-
       setInterval(() => {
         // Sembunyikan slide saat ini
         slides[currentSlide].classList.remove('opacity-100');
         slides[currentSlide].classList.add('opacity-0');
-
         currentSlide = (currentSlide + 1) % slides.length;
-
         // Tampilkan slide selanjutnya
         slides[currentSlide].classList.remove('opacity-0');
         slides[currentSlide].classList.add('opacity-100');

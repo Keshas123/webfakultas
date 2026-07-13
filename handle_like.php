@@ -15,33 +15,35 @@ if (!isset($conn) || $conn->connect_error) {
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
-    $type = filter_input(INPUT_POST, 'type', FILTER_SANITIZE_STRING);
+    $type = isset($_POST['type']) ? trim($_POST['type']) : '';
 
     if ($id && ($type === 'berita' || $type === 'kegiatan')) {
         $table = ($type === 'berita') ? 'berita' : 'kegiatan';
-        
-        // Simple check to prevent multiple likes from the same session
-        // In a real application, you might want to track by user ID or IP address more robustly
+
+        // Cek status like saat ini di session untuk menentukan aksi: like atau unlike
         $session_key = 'liked_' . $type . '_' . $id;
-        
-        if (isset($_SESSION[$session_key]) && $_SESSION[$session_key] === true) {
-            // Already liked in this session, just return current count
-            $response = ['success' => false, 'message' => 'Already liked this item.', 'likes' => get_current_likes($conn, $table, $id)];
+        $already_liked = isset($_SESSION[$session_key]) && $_SESSION[$session_key] === true;
+
+        if ($already_liked) {
+            // Unlike: kurangi 1, tidak boleh sampai di bawah 0
+            $stmt = $conn->prepare("UPDATE {$table} SET likes = GREATEST(likes - 1, 0) WHERE id = ?");
         } else {
+            // Like: tambah 1
             $stmt = $conn->prepare("UPDATE {$table} SET likes = likes + 1 WHERE id = ?");
-            if ($stmt) {
-                $stmt->bind_param('i', $id);
-                if ($stmt->execute()) {
-                    $_SESSION[$session_key] = true; // Mark as liked in session
-                    $new_likes = get_current_likes($conn, $table, $id);
-                    $response = ['success' => true, 'likes' => $new_likes];
-                } else {
-                    $response = ['success' => false, 'message' => 'Database update failed.', 'error' => $conn->error];
-                }
-                $stmt->close();
+        }
+
+        if ($stmt) {
+            $stmt->bind_param('i', $id);
+            if ($stmt->execute()) {
+                $_SESSION[$session_key] = !$already_liked; // Toggle status like di session
+                $new_likes = get_current_likes($conn, $table, $id);
+                $response = ['success' => true, 'liked' => !$already_liked, 'likes' => $new_likes];
             } else {
-                $response = ['success' => false, 'message' => 'Failed to prepare statement.', 'error' => $conn->error];
+                $response = ['success' => false, 'message' => 'Database update failed.', 'error' => $conn->error];
             }
+            $stmt->close();
+        } else {
+            $response = ['success' => false, 'message' => 'Failed to prepare statement.', 'error' => $conn->error];
         }
     }
 }

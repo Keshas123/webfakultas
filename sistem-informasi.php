@@ -40,7 +40,6 @@ if (isset($conn) && !$conn->connect_error) {
     </script>
     <style>
       body { font-family: 'Poppins', sans-serif; }
-      .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     </style>
   </head>
   <body class="bg-krem min-h-screen">
@@ -136,7 +135,7 @@ if (isset($conn) && !$conn->connect_error) {
           <div class="relative z-10">
             <h2 class="text-2xl font-bold mb-4 text-hijautua border-b-2 border-hijautua inline-block pb-1">Profil Program Studi</h2>
             <p class="text-gray-700 leading-relaxed">
-              <?php echo ($prodi && !empty($prodi['description'])) ? nl2br(strip_tags($prodi['description'], '<b><strong>')) : '<span class="italic text-gray-500">Deskripsi program studi belum tersedia.</span>'; ?>
+              <?php echo ($prodi && !empty($prodi['description'])) ? nl2br(strip_tags($prodi['description'], '<b><strong><br>')) : '<span class="italic text-gray-500">Deskripsi program studi belum tersedia.</span>'; ?>
             </p>
           </div>
         </div>
@@ -167,7 +166,7 @@ if (isset($conn) && !$conn->connect_error) {
             <h2 class="text-3xl font-bold mb-6 text-hijautua">Keunggulan Program Studi</h2>
             <div class="text-gray-700 leading-relaxed mb-8">
               <?php if ($prodi && !empty($prodi['keunggulan'])): ?>
-                <?php echo nl2br(strip_tags($prodi['keunggulan'], '<b><strong>')); ?>
+                <?php echo nl2br(strip_tags($prodi['keunggulan'], '<b><strong><br>')); ?>
               <?php else: ?>
                 <p class="italic text-gray-500">Data keunggulan untuk program studi ini belum diisi.</p>
               <?php endif; ?>

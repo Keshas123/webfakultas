@@ -31,7 +31,7 @@ $options = [
     'contact_map_embed' => '<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.668839819475!2d107.6839543147729!3d-6.93004999499214!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68c238d56b1d4b%3A0x4a34b0ee97013562!2sUniversitas%20Al-Ghifari!5e0!3m2!1sen!2sid!4v1627549839181!5m2!1sen!2sid" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>'
 ];
 
-$stmt = $conn->prepare("INSERT INTO site_options (option_name, option_value) VALUES (?, ?) ON DUPLICATE KEY UPDATE option_name=VALUES(option_name)");
+$stmt = $conn->prepare("INSERT INTO site_options (option_name, option_value) VALUES (?, ?) ON DUPLICATE KEY UPDATE option_value=VALUES(option_value)");
 
 if (!$stmt) {
     die("<p style='color: red;'>❌ Gagal menyiapkan statement: " . $conn->error . "</p></div>");

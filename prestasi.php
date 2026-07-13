@@ -23,6 +23,8 @@ if (isset($conn) && !$conn->connect_error) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Prestasi - Fakultas Teknologi Informasi</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -31,13 +33,15 @@ if (isset($conn) && !$conn->connect_error) {
             colors: { // Ganti kode hex di sini untuk mengubah warna tema
               hijautua: "#3b82f6", // Warna primer untuk navbar, footer, tombol, header section
               krem: "#fffff0",     // Warna teks di navbar/footer (ketika bg gelap), dan background body
-              birulogo: "#3b82f6", // Biasanya sama dengan hijautua
               emas: "#FBBF24",     // Warna aksen untuk hover, border
             }, 
           },
         },
       };
     </script>
+    <style>
+      body { font-family: 'Poppins', sans-serif; }
+    </style>
   </head>
   <body class="bg-[#fffff0]">
     <!-- Navbar -->
@@ -132,7 +136,6 @@ if (isset($conn) && !$conn->connect_error) {
       <div class="container mx-auto px-4 text-center">
         <h1 class="text-3xl md:text-4xl font-bold mb-8 text-[#fffff0]">Prestasi</h1>
         <div class="bg-[#dbeafe] rounded-lg shadow-lg p-8"> 
-          <!-- Latar belakang batik. Ganti 'assets/batik-baru.jpg' dengan path gambar Anda. -->
           <h2 class="text-2xl font-bold mb-4 text-hijautua">Prestasi Mahasiswa</h2>
           <p class="text-gray-600 mb-6"><?php echo htmlspecialchars($options['prestasi_header_desc'] ?? 'Deskripsi belum tersedia.'); ?></p>
         </div>
@@ -149,6 +152,7 @@ if (isset($conn) && !$conn->connect_error) {
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           <?php foreach($prestasi_list as $p): ?>
             <div class="bg-[#dbeafe] rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300 transform hover:-translate-y-2 h-full border-t-4 border-emas relative cursor-pointer group" onclick='openModal(<?= json_encode($p); ?>)'>
+                <!-- Latar belakang batik. Ganti 'assets/batik-baru.jpg' dengan path gambar Anda. -->
                 <div class="absolute inset-0" style="background-image: url('assets/batik-baru.jpg'); background-size: cover; opacity: 0.1;"></div>
                 <div class="relative z-10 flex flex-col h-full">
                 <div class="h-48 bg-gray-200 flex items-center justify-center overflow-hidden">

@@ -46,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Daftar Admin Baru - FTI</title>
   <style>
-    :root { --primary: #3b82f6; --bg-krem: #fffff0; --emas: #FBBF24; }
+    :root { --primary: #3b82f6; --bg-krem: #fffff0; }
     body { background-color: var(--bg-krem); font-family: 'Segoe UI', sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 20px; }
     .register-container { background: #fff; padding: 2rem; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 400px; border-top: 5px solid var(--primary); }
     .header { text-align: center; margin-bottom: 2rem; }

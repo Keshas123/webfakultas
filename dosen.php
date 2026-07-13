@@ -23,23 +23,54 @@ if (isset($conn) && !$conn->connect_error) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dosen - Fakultas Teknologi Informasi</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
         theme: {
           extend: {
-            colors: { // Edit kode HEX di bawah untuk ganti warna tema
-              hijautua: "#3b82f6", // Warna utama
-              krem: "#fffff0",     // Warna teks terang
-              birulogo: "#3b82f6",
+            colors: { 
+              hijautua: "#3b82f6", 
+              krem: "#fffff0",     
               emas: "#FBBF24",
             },
           },
         },
       };
     </script>
+    <style>
+      body { font-family: 'Poppins', sans-serif; }
+    </style>
   </head>
   <body class="bg-[#fffff0]">
+    <!-- BB Nav consistency + fade transition (fade saja, cepat) -->
+    <style>
+      #bb-page-overlay{pointer-events:none;position:fixed;inset:0;z-index:9999;background:rgba(59,130,246,0.25);opacity:0;transition:opacity .14s ease;}
+      #bb-page-overlay.bb-show{opacity:1;}
+      nav a, nav button{font-size:0.95rem;line-height:1.25rem;padding-top:0.5rem;padding-bottom:0.5rem;}
+      nav a:hover{color:#fbbf24;}
+    </style>
+    <div id="bb-page-overlay"></div>
+    <script>
+      (function(){
+        function shouldIntercept(el){
+          if(!el||!el.closest)return false;
+          if(!el.closest('nav'))return false;
+          if(el.tagName==='BUTTON')return false;
+          const href=el.getAttribute('href')||'';
+          return !!href && !href.startsWith('#') && !href.startsWith('javascript:');
+        }
+        document.addEventListener('click',function(e){
+          const a=e.target&&e.target.closest?e.target.closest('a'):null;
+          if(!shouldIntercept(a))return;
+          e.preventDefault();
+          document.getElementById('bb-page-overlay').classList.add('bb-show');
+          const href=a.getAttribute('href');
+          setTimeout(function(){window.location.href=href;},140);
+        },true);
+      })();
+    </script>
    <!-- Navbar -->
    <nav class="sticky top-0 bg-hijautua text-krem shadow-lg z-50">
      <div class="container mx-auto px-4">
@@ -132,7 +163,6 @@ if (isset($conn) && !$conn->connect_error) {
       <div class="container mx-auto px-4 text-center">
         <h1 class="text-3xl md:text-4xl font-bold mb-8 text-[#fffff0]">Dosen</h1>
         <div class="bg-[#dbeafe] rounded-lg shadow-lg p-8 relative overflow-hidden"> 
-          <!-- Latar belakang batik. Ganti 'assets/batik-baru.jpg' dengan path gambar Anda. -->
           <div class="absolute inset-0" style="background-image: url('assets/batik-baru.jpg'); background-size: cover; opacity: 0.1;"></div>
           <div class="relative z-10">
             <h2 class="text-2xl font-bold mb-4 text-hijautua">Tenaga Pengajar</h2>

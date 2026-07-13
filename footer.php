@@ -4,12 +4,9 @@
 // Pastikan $site_options sudah ada, jika tidak, fetch dari DB.
 // Ini untuk menghindari query berulang jika file yang meng-include sudah fetch data.
 if (!isset($site_options)) {
-    // Pastikan config di-include sekali saja
-    if (!defined('CONFIG_INCLUDED')) {
-        require_once __DIR__ . '/config.php';
-        define('CONFIG_INCLUDED', true);
-    }
-    
+    // require_once sudah otomatis mencegah config.php dijalankan ulang jika sudah di-include sebelumnya
+    require_once __DIR__ . '/config.php';
+
     $site_options = [];
     if (isset($conn) && !$conn->connect_error) {
         $res_options = $conn->query("SELECT option_name, option_value FROM site_options WHERE option_name IN ('contact_address', 'contact_email', 'contact_phone', 'contact_instagram', 'contact_tiktok', 'contact_map_embed')");

@@ -1,6 +1,9 @@
 <?php
 require_once __DIR__ . '/config.php';
+
 $options = [];
+$alumni = [];
+
 if (isset($conn) && !$conn->connect_error) {
     $res = $conn->query("SELECT option_name, option_value FROM site_options");
     if ($res) {
@@ -8,10 +11,7 @@ if (isset($conn) && !$conn->connect_error) {
             $options[$row['option_name']] = $row['option_value'];
         }
     }
-}
 
-$alumni = [];
-if (isset($conn) && !$conn->connect_error) {
     $res = $conn->query('SELECT * FROM alumni ORDER BY id DESC');
     if ($res) $alumni = $res->fetch_all(MYSQLI_ASSOC);
 }
@@ -21,6 +21,8 @@ if (isset($conn) && !$conn->connect_error) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Karir Alumni - Fakultas Teknologi Informasi</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -29,15 +31,43 @@ if (isset($conn) && !$conn->connect_error) {
             colors: { // Ganti kode hex di sini untuk mengubah warna tema
               hijautua: "#3b82f6", // Warna primer untuk navbar, footer, tombol, header section
               krem: "#fffff0",     // Warna teks di navbar/footer (ketika bg gelap), dan background body
-              birulogo: "#3b82f6", // Biasanya sama dengan hijautua
               emas: "#FBBF24",     // Warna aksen untuk hover, border
             }, 
           },
         },
       };
     </script>
+    <style>
+      body { font-family: 'Poppins', sans-serif; }
+    </style>
   </head>
   <body class="bg-[#fffff0]">
+
+    <!-- BB Nav fade transition -->
+    <style>
+      #bb-page-overlay{pointer-events:none;position:fixed;inset:0;z-index:9999;background:rgba(59,130,246,0.25);opacity:0;transition:opacity .14s ease;}
+      #bb-page-overlay.bb-show{opacity:1;}
+    </style>
+    <div id="bb-page-overlay"></div>
+    <script>
+      (function(){
+        function shouldIntercept(el){
+          if(!el||!el.closest)return false;
+          if(!el.closest('nav'))return false;
+          if(el.tagName==='BUTTON')return false;
+          const href=el.getAttribute('href')||'';
+          return !!href && !href.startsWith('#') && !href.startsWith('javascript:');
+        }
+        document.addEventListener('click',function(e){
+          const a=e.target&&e.target.closest?e.target.closest('a'):null;
+          if(!shouldIntercept(a))return;
+          e.preventDefault();
+          document.getElementById('bb-page-overlay').classList.add('bb-show');
+          const href=a.getAttribute('href');
+          setTimeout(function(){window.location.href=href;},140);
+        },true);
+      })();
+    </script>
     <!-- Navbar -->
     <nav class="sticky top-0 bg-hijautua text-krem shadow-lg z-50">
       <div class="container mx-auto px-4">
@@ -236,7 +266,6 @@ if (isset($conn) && !$conn->connect_error) {
 
       // Modal Logic
       function openModal(data) {
-          console.log('openModal (Alumni) called with data:', data); // Debugging: Cek apakah fungsi ini dipanggil
           document.getElementById('modalName').textContent = data.name;
           document.getElementById('modalJob').textContent = data.job;
           document.getElementById('modalMajorYear').textContent = data.major + ' - Lulus ' + data.graduation_year;

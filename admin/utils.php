@@ -2,10 +2,18 @@
 // Utility functions for the admin panel
 
 /**
+ * Mengecek apakah file upload valid (ada dan tidak error).
+ * Dipakai bersama oleh semua fungsi upload di bawah agar tidak ada pengecekan yang berulang-ulang.
+ */
+function is_valid_uploaded_file($file) {
+    return isset($file) && $file['error'] === UPLOAD_ERR_OK;
+}
+
+/**
  * Core function to handle file movement and naming
  */
 function move_uploaded_file_to_target($file) {
-    if (!isset($file) || $file['error'] !== UPLOAD_ERR_OK) {
+    if (!is_valid_uploaded_file($file)) {
         return null;
     }
     // Menentukan lokasi penyimpanan (folder assets/uploads)
@@ -31,7 +39,7 @@ function move_uploaded_file_to_target($file) {
  * Handles image upload with specific validation.
  */
 function upload_image($file) {
-    if (!isset($file) || $file['error'] !== UPLOAD_ERR_OK) {
+    if (!is_valid_uploaded_file($file)) {
         return null;
     }
 
@@ -51,7 +59,7 @@ function upload_image($file) {
  * @return string|null The path to the uploaded file relative to the project root, or null on failure.
  */
 function upload_document($file) {
-    if (!isset($file) || $file['error'] !== UPLOAD_ERR_OK) {
+    if (!is_valid_uploaded_file($file)) {
         return null;
     }
 
@@ -73,7 +81,7 @@ function upload_document($file) {
  * Handles video upload with specific validation.
  */
 function upload_video($file) {
-    if (!isset($file) || $file['error'] !== UPLOAD_ERR_OK) {
+    if (!is_valid_uploaded_file($file)) {
         return null;
     }
 

@@ -12,7 +12,6 @@ if ((int)$check['c'] > 0) {
 
 // If GET: show simple confirmation form (to avoid accidental runs). If POST: create admin.
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    $token = generate_csrf_token();
     echo "<h3>Setup Admin</h3>";
     echo "<p>This will create a default admin account. Fill the form then delete this script.</p>";
     echo "<form method=\"post\">";

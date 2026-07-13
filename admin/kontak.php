@@ -38,7 +38,7 @@ if ($res) {
   <title>Kelola Informasi Kontak - Admin</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = { theme: { extend: { colors: { hijautua: "#3b82f6", krem: "#fffff0", emas: "#FBBF24" } } } };
+    tailwind.config = { theme: { extend: { colors: { hijautua: "#3b82f6", krem: "#fffff0" } } } };
   </script>
 </head>
 <body class="bg-krem min-h-screen p-6 font-sans text-gray-800">
@@ -55,7 +55,7 @@ if ($res) {
     <?php endif; ?>
 
     <div class="bg-white p-8 rounded-lg shadow-lg border-t-4 border-hijautua">
-      <form method="post" class="space-y-6">
+      <form method="post" class="space-y-6" onsubmit="return confirm('Simpan perubahan informasi kontak ini?')">
         <?php echo csrf_input(); ?>
         
         <div>

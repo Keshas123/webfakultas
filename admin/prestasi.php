@@ -60,7 +60,7 @@ if ($res) $rows = $res->fetch_all(MYSQLI_ASSOC);
   <title>Kelola Prestasi - Admin</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = { theme: { extend: { colors: { hijautua: "#3b82f6", krem: "#fffff0", emas: "#FBBF24" } } } };
+    tailwind.config = { theme: { extend: { colors: { hijautua: "#3b82f6", krem: "#fffff0" } } } };
   </script>
 </head>
 <body class="bg-krem min-h-screen p-6 font-sans text-gray-800">
@@ -86,7 +86,7 @@ if ($res) $rows = $res->fetch_all(MYSQLI_ASSOC);
     ?>
       <div class="bg-white p-6 rounded-lg shadow-lg max-w-2xl mx-auto">
         <h2 class="text-xl font-bold mb-4 border-b pb-2"><?php echo $isEdit ? 'Edit Prestasi' : 'Tambah Prestasi Baru'; ?></h2>
-        <form method="post" action="?action=<?php echo $isEdit ? 'edit' : 'add'; ?>" enctype="multipart/form-data" class="space-y-4">
+        <form method="post" action="?action=<?php echo $isEdit ? 'edit' : 'add'; ?>" enctype="multipart/form-data" class="space-y-4" onsubmit="return confirm('Simpan data prestasi ini?')">
           <?php if ($isEdit): ?><input type="hidden" name="id" value="<?php echo htmlspecialchars($row['id']); ?>"><?php endif; ?>
           
           <div><label class="block text-sm font-bold text-gray-700 mb-1">Judul Prestasi</label><input name="title" value="<?php echo htmlspecialchars($row['title'] ?? ''); ?>" required class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-hijautua"></div>

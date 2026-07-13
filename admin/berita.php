@@ -4,7 +4,7 @@ require_admin(); // Cek status login
 require_once __DIR__ . '/../config.php'; // Koneksi DB
 require_once __DIR__ . '/utils.php'; // Fungsi bantuan (seperti upload gambar)
 
-// Cek apakah kolom 'tujuan_tampil' sudah ada, jika belum arahkan ke setup
+// Cek apakah kolom 'tampil_beranda' sudah ada, jika belum arahkan ke setup
 $check_col = $conn->query("SHOW COLUMNS FROM berita LIKE 'tampil_beranda'");
 if (!$check_col || $check_col->num_rows == 0) {
     header('Location: setup_tujuan_tampil.php'); exit;
@@ -101,7 +101,7 @@ if ($res) $rows = $res->fetch_all(MYSQLI_ASSOC);
       ?>
       <div class="bg-white p-6 rounded-lg shadow-lg max-w-2xl mx-auto">
         <h2 class="text-xl font-bold mb-4 border-b pb-2"><?php echo $isEdit ? 'Edit Berita' : 'Tambah Berita Baru'; ?></h2>
-        <form method="post" action="?action=<?php echo $isEdit ? 'edit' : 'add'; ?>" enctype="multipart/form-data" class="space-y-4">
+        <form method="post" action="?action=<?php echo $isEdit ? 'edit' : 'add'; ?>" enctype="multipart/form-data" class="space-y-4" onsubmit="return confirm('Simpan data berita ini?')">
           <?php if ($isEdit): ?><input type="hidden" name="id" value="<?php echo htmlspecialchars($row['id']); ?>"><?php endif; ?>
           
           <div>
