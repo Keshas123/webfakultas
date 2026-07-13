@@ -416,30 +416,7 @@ CREATE TABLE `struktur` (
 INSERT INTO `struktur` (`id`, `title`, `content`, `image`) VALUES
 (1, 'Struktur Organisasi Fakultas Teknologi Informasi', '', 'assets/uploads/1778066632_69fb24c818048.png');
 
--- --------------------------------------------------------
 
---
--- Table structure for table `visitor_stats`
---
-
-CREATE TABLE `visitor_stats` (
-  `id` int(11) NOT NULL,
-  `visit_date` date DEFAULT NULL,
-  `visit_count` int(11) DEFAULT 0
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `visitor_stats`
---
-
-INSERT INTO `visitor_stats` (`id`, `visit_date`, `visit_count`) VALUES
-(1, '2026-05-11', 99),
-(100, '2026-05-15', 102),
-(202, '2026-05-17', 53);
-
---
--- Indexes for dumped tables
---
 
 --
 -- Indexes for table `admins`
@@ -545,13 +522,6 @@ ALTER TABLE `struktur`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `visitor_stats`
---
-ALTER TABLE `visitor_stats`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `visit_date` (`visit_date`);
-
---
 -- AUTO_INCREMENT for dumped tables
 --
 
@@ -651,11 +621,6 @@ ALTER TABLE `staff`
 ALTER TABLE `struktur`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
---
--- AUTO_INCREMENT for table `visitor_stats`
---
-ALTER TABLE `visitor_stats`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=255;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

@@ -36,22 +36,6 @@ if ($conn) {
     }
 }
 
-// --- AMBIL DATA UNTUK GRAFIK ---
-$visitor_labels = [];
-$visitor_values = [];
-$table_check_visitor = $conn->query("SHOW TABLES LIKE 'visitor_stats'");
-if ($table_check_visitor && $table_check_visitor->num_rows > 0) {
-    $res_visitor = $conn->query("SELECT visit_date, visit_count FROM visitor_stats ORDER BY visit_date DESC LIMIT 7");
-    if ($res_visitor) {
-        while ($row = $res_visitor->fetch_assoc()) {
-            $visitor_labels[] = date('d M', strtotime($row['visit_date']));
-            $visitor_values[] = (int)$row['visit_count'];
-        }
-        // Balik urutan agar dari tanggal terlama ke terbaru
-        $visitor_labels = array_reverse($visitor_labels);
-        $visitor_values = array_reverse($visitor_values);
-    }
-}
 ?>
 <!doctype html><html lang="id">
 <head>
@@ -61,12 +45,12 @@ if ($table_check_visitor && $table_check_visitor->num_rows > 0) {
   <title>Admin Dashboard - FTI</title>
   <style>
     :root {
-      /* Bagian ini untuk mengganti warna tema Dashboard */
-      --primary: #3b82f6;  /* Biru Utama */
-      --bg-krem: #fffff0; /* Background Krem */
-      --white: #ffffff;   /* Putih Bersih */
-      --emas: #FBBF24;    /* Kuning Emas (Garis atas kartu) */
-      --danger: #ef4444;  /* Merah (Tombol Logout/Reset) */
+      
+      --primary: #3b82f6;  
+      --bg-krem: #fffff0; 
+      --white: #ffffff;   
+      --emas: #FBBF24;    
+      --danger: #ef4444;  
     }
     body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg-krem); margin: 0; color: #333; }
     

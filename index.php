@@ -228,7 +228,7 @@ if ($db_available) {
                 <div id="berita-container" class="flex flex-nowrap space-x-6">
                   <?php
                   if ($db_available) {
-                    $sql_berita = "SELECT id, title, description, imageUrl, date, views FROM berita WHERE tujuan_tampil = 'beranda' ORDER BY date DESC LIMIT 1"; // Mengambil 1 berita terbaru untuk beranda
+                    $sql_berita = "SELECT id, title, description, imageUrl, date, views FROM berita WHERE tujuan_tampil = 'beranda' ORDER BY date DESC LIMIT 3"; // Mengambil 1 berita terbaru untuk beranda
                     $result_berita = $conn->query($sql_berita);
                     if ($result_berita && $result_berita->num_rows > 0) {
                       while($row = $result_berita->fetch_assoc()) {
